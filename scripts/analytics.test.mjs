@@ -73,6 +73,20 @@ test("shared analytics manually sends one sanitized initial page view", () => {
   assert.equal(pageViews[0][2].debug_mode, true);
 });
 
+test("business card visits retain GA4 campaign attribution without form details", () => {
+  const destination = "https://disruptionjoe.com/contact/?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
+  const { window } = runAnalytics(destination);
+  const pageView = calls(window).find((entry) => entry[0] === "event" && entry[1] === "page_view");
+  const location = new URL(pageView[2].page_location);
+
+  assert.equal(pageView[2].page_path, "/contact");
+  assert.equal(location.searchParams.get("utm_source"), "business_card");
+  assert.equal(location.searchParams.get("utm_medium"), "qr");
+  assert.equal(location.searchParams.get("utm_campaign"), "cards");
+  assert.equal(location.searchParams.has("sourcePage"), false);
+  assert.equal(location.searchParams.has("intent"), false);
+});
+
 test("virtual page views are explicit, high-level and deduplicated", () => {
   const { window } = runAnalytics("https://disruptionjoe.com/lobby?utm_source=linkedin");
   window.djcAnalytics.pageView("/lobby");

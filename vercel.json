@@ -28,6 +28,8 @@
     { "source": "/privacy", "destination": "/privacy/index.html" }
   ],
   "redirects": [
+    { "source": "/card", "destination": "https://disruptionjoe.com/contact/?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards", "statusCode": 302 },
+    { "source": "/card/", "destination": "https://disruptionjoe.com/contact/?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards", "statusCode": 302 },
     { "source": "/think", "destination": "/thinking", "permanent": true },
     { "source": "/think/:match*", "destination": "/thinking", "permanent": true },
     { "source": "/research", "destination": "/thinking", "permanent": true },
