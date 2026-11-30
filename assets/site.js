@@ -1089,7 +1089,7 @@
   function initRideAttribution() {
     var params = new URLSearchParams(window.location.search);
     var content = params.get("utm_content");
-    var allowed = ["slide_2", "slide_4", "slide_6"];
+    var allowed = ["slide_2", "slide_6"];
     var isRideSource = params.get("utm_source") === "ride_tablet"
       && params.get("utm_medium") === "qr"
       && params.get("utm_campaign") === "ride_page"

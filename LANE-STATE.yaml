@@ -1,40 +1,43 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-30T17:34:00Z'
-run_ref: RUN-20261130-ride-v2
-bottom_line: Ride now alternates six approved comfort and business slides with a data-backed playbook animation and two tagged QR handoffs.
-decision_default: Review Ride on the car tablet; prior Pricing and About physical iPhone checks remain outstanding.
+updated_at: '2026-11-30T17:44:23Z'
+run_ref: RUN-20261130-djc-ride-rebuild-v2-direct
+bottom_line: The approved six-slide /ride experience is rebuilt and verified at tablet and phone sizes; physical-device review remains outstanding.
+decision_default: Preserve the approved /ride, Pricing and About updates and complete the remaining physical-device reviews.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Rebuilt the six Ride slides with approved copy, existing portrait and Chicago illustration, a lightweight book preview and preserved QR attribution.
+  last_movement: Rebuilt /ride as the approved six-slide comfort and business sequence with Playbook animation and two tracked QR handoffs.
   movement_ref: implementation-notes/RUN-20261130-ride-v2.md
-  steering_attention: physical_iphone_verification
-  steering_prompt: Review Ride on the car tablet; Pricing and About still need their earlier requested physical iPhone Safari checks.
+  steering_attention: physical_tablet_and_iphone_verification
+  steering_prompt: Review /ride on the mounted tablet, then inspect Pricing and About in Safari on a physical iPhone.
   steering_ref: implementation-notes/RUN-20261130-ride-v2.md
   light: yellow
-  reason_code: ride_verified_prior_physical_iphone_checks_pending
+  reason_code: ride_and_commercial_updates_verified_physical_devices_pending
   evidence_ref: implementation-notes/RUN-20261130-ride-v2.md
   summary: >-
-    Ride preserves noindex, shared analytics, controls and ordinary auto-advance.
-    The playbook flips every 2.8 seconds during a 15-second slide, with a static
-    reduced-motion alternative. Tablet and phone browser checks passed.
-  evaluated_at: '2026-11-30T17:34:00Z'
-  run_ref: RUN-20261130-ride-v2
+    The unlisted /ride route now alternates three comfort and three business
+    slides with the approved copy, responsive layouts, a lightweight Playbook
+    animation, two verified QR payloads and preserved analytics. Browser QA
+    passed six tablet and phone viewports. Physical device review remains.
+  evaluated_at: '2026-11-30T17:44:23Z'
+  run_ref: RUN-20261130-djc-ride-rebuild-v2-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Updated the passenger experience to the approved six-slide sequence and current Momentum Sessions positioning.
+  progress_delta: Replaced the earlier /ride sequence with the complete November 30 v2 brief and verified its kiosk presentation.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review Ride on the car tablet; retain the outstanding Pricing and About physical iPhone checks.
+  recommendation: Review /ride on the mounted tablet and complete the outstanding Pricing and About iPhone check.
   findings:
-  - Ride alternates Welcome, Invitation, Music, Playbook, Chicago and Start small with Joe's approved copy.
-  - Playbook names and counts load from the public JSON with matching static fallbacks; reduced motion displays only the cover and last page.
-  - Only slides 2 and 6 have QR cards; their existing tagged URLs remain correct and the old Services QR is no longer displayed.
-  - All six slides fit portrait and landscape tablet viewports; short phones can scroll within a slide to reach all content without horizontal overflow.
-  - Ride browser checks cover 1024x768, 768x1024, 1180x820, 390x844 and 320x568; manual controls, looping, pause, reduced motion and blocked analytics passed.
+  - /ride now alternates Welcome, Invitation, Music, Playbook, Chicago and Start small with the approved copy word for word.
+  - Welcome uses the existing optimized Joe headshot; Chicago uses the existing architectural skyline asset with a dark text overlay.
+  - Playbook names and the 29 session / 40 play counts resolve from the public Facilitation Playbook data; the 15-second slide dwell covers a complete 13.5-second page cycle.
+  - Reduced motion shows the static cover and final count page with all page-turn animation disabled.
+  - Both QR codes decoded from tablet screenshots to their exact intended URLs, including slide_2, slide_6 and /ride/slide-6 attribution.
+  - WebKit passed 1180x820, 1024x768, 1280x800, 820x1180, 768x1024 and 390x844 with no clipping, overflow, console errors or page errors.
+  - /ride remains noindex, absent from the sitemap and normal navigation, and continues to load the shared GA4 implementation.
   - Pricing matches the November 30 approved copy, including prepaid scheduling priority; all five individual rates and both prepaid rates remain unchanged.
   - The header, menu, footer and closing section remain byte-for-byte unchanged; Home and Services pricing links already open /pricing/ at the top.
   - Pricing passed desktop Chrome at 1440px and WebKit at 320px and 390px with no table or page horizontal overflow and no uncaught runtime errors.
@@ -125,8 +128,8 @@ lanes:
   - Desktop, tablet, and 320-pixel mobile acceptance passed without horizontal overflow or console errors.
   - Thinking Museum, Method, and other legacy or standalone routes were not placed inside the commercial shell.
   options:
-  - {label: A, recommended: true, action: Review Ride on the car tablet and complete the outstanding Pricing and About physical iPhone checks.}
-  decision_default: Preserve the approved Ride experience and complete the outstanding device checks.
+  - {label: A, recommended: true, action: Review /ride on the mounted tablet, then inspect Pricing and About on a physical iPhone.}
+  decision_default: Preserve the approved changes and complete the physical-device checks.
   needs_joe: true
 - lane_id: A
   work_status: thin

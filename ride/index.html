@@ -23,11 +23,13 @@
   </div>
 
   <main class="ride-stage" data-ride-stage aria-live="off">
-    <section class="ride-slide ride-slide-comfort is-active" data-slide="1" aria-hidden="false" aria-labelledby="slide-1-title">
+    <section class="ride-slide ride-slide-comfort ride-slide-welcome is-active" data-slide="1" aria-hidden="false" aria-labelledby="slide-1-title">
       <div class="slide-index" aria-hidden="true">01 / Welcome</div>
       <div class="welcome-layout">
-        <img class="joe-portrait" src="/assets/joe-headshot.jpg" alt="Joe Hernandez, your driver" width="768" height="1024" fetchpriority="high" decoding="async">
-        <div class="slide-copy">
+        <figure class="joe-portrait">
+          <img src="/assets/joe-headshot.jpg" alt="Joe, your driver" width="768" height="1024" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="slide-copy welcome-copy">
           <h1 id="slide-1-title">Welcome aboard. I'm Joe.</h1>
           <p class="slide-lede">Make yourself comfortable:</p>
           <ul class="comfort-list">
@@ -42,10 +44,10 @@
     <section class="ride-slide ride-slide-business" data-slide="2" aria-hidden="true" aria-labelledby="slide-2-title">
       <div class="slide-index" aria-hidden="true">02 / Invitation</div>
       <div class="business-layout">
-        <div class="slide-copy">
+        <div class="slide-copy invitation-copy">
           <h2 id="slide-2-title">When I'm not driving, I help people solve business problems.</h2>
           <p class="slide-lede">I've built a playbook that makes team conversations incredibly productive.</p>
-          <p class="slide-lede">I love hearing about people's business challenges. If you have one on your mind, I'm happy to talk it through on this ride. No pressure, no commitment.</p>
+          <p class="slide-body">I love hearing about people's business challenges. If you have one on your mind, I'm happy to talk it through on this ride. No pressure, no commitment.</p>
         </div>
         <a class="qr-card" href="https://disruptionjoe.com/?utm_source=ride_tablet&amp;utm_medium=qr&amp;utm_campaign=ride_page&amp;utm_content=slide_2" aria-label="See how it works">
           <img src="/assets/ride/qr-overview.svg" alt="QR code for disruptionjoe.com" width="300" height="300">
@@ -53,42 +55,63 @@
         </a>
       </div>
     </section>
-    <section class="ride-slide ride-slide-comfort" data-slide="3" aria-hidden="true" aria-labelledby="slide-3-title">
+
+    <section class="ride-slide ride-slide-comfort ride-slide-music" data-slide="3" aria-hidden="true" aria-labelledby="slide-3-title">
       <div class="slide-index" aria-hidden="true">03 / Music</div>
-      <div class="sound-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sound-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="slide-copy music-copy">
         <h2 id="slide-3-title">Your ride, your soundtrack.</h2>
-        <p class="slide-lede"><strong>Join my Spotify Jam.</strong> Just open the Spotify app. An invite should pop up, and you can add songs to the queue even if you don't pay for Spotify yourself.</p>
-        <p class="slide-lede"><strong>No Spotify? No problem.</strong> Name an artist or song, and I'll start a station of music like it.</p>
+        <p class="music-option"><strong>Join my Spotify Jam.</strong> Just open the Spotify app. An invite should pop up, and you can add songs to the queue even if you don't pay for Spotify yourself.</p>
+        <p class="music-option"><strong>No Spotify? No problem.</strong> Name an artist or song, and I'll start a station of music like it.</p>
         <p class="quiet-note"><em>Prefer quiet? That's fine too.</em></p>
       </div>
     </section>
-    <section class="ride-slide ride-slide-business" data-slide="4" data-duration="15000" aria-hidden="true" aria-labelledby="slide-4-title">
+
+    <section class="ride-slide ride-slide-business ride-slide-playbook" data-slide="4" data-slide-duration="15000" aria-hidden="true" aria-labelledby="slide-4-title">
       <div class="slide-index" aria-hidden="true">04 / Playbook</div>
-      <div class="business-layout">
-        <div class="slide-copy">
+      <div class="playbook-layout">
+        <div class="slide-copy playbook-copy">
           <h2 id="slide-4-title">One hour. Built to move.</h2>
-          <p class="slide-lede">My playbook borrows the best of Google's Design Sprint, Atlassian's Team Playbook and Liberating Structures.</p>
-          <p class="slide-lede">It's shaped by years in technology startups, cross-consortium governance and community building, where I learned that the stakes, people and subject matter change, but the underlying challenge stays the same.</p>
-          <p class="slide-lede">Momentum Sessions are one-hour sessions with a clearly defined outcome, structured to actually get you there, with the best your team has to offer.</p>
+          <p>My playbook borrows the best of Google's Design Sprint, Atlassian's Team Playbook and Liberating Structures.</p>
+          <p>It's shaped by years in technology startups, cross-consortium governance and community building, where I learned that the stakes, people and subject matter change, but the underlying challenge stays the same.</p>
+          <p>Momentum Sessions are one-hour sessions with a clearly defined outcome, structured to actually get you there, with the best your team has to offer.</p>
         </div>
-        <div class="playbook-preview" role="group" aria-label="Momentum Sessions Playbook preview">
-          <div class="book-pages" aria-live="off">
-            <div class="book-page book-cover is-current" data-book-page aria-hidden="false"><strong>Momentum Sessions Playbook</strong></div>
-            <div class="book-page" data-book-page aria-hidden="true"><strong data-session-id="WS-008">Prioritize the Backlog</strong><p>a ranked list everyone can see</p></div>
-            <div class="book-page" data-book-page aria-hidden="true"><strong data-session-id="WS-021">Make a Tough Decision</strong><p>a decision people can respect</p></div>
-            <div class="book-page" data-book-page aria-hidden="true"><strong data-session-id="WS-001">Find the Real Problem</strong><p>where to push first</p></div>
-            <div class="book-page book-last" data-book-page aria-hidden="true"><strong data-playbook-counts>29 sessions · 40 plays</strong><p>disruptionjoe.com/playbook</p></div>
+        <div class="playbook-book" data-playbook-book aria-label="Examples from the Momentum Sessions Playbook">
+          <div class="book-page book-cover">
+            <span>Momentum Sessions</span>
+            <strong>Playbook</strong>
+            <i aria-hidden="true"></i>
+          </div>
+          <div class="book-page book-session">
+            <span>01</span>
+            <strong data-session-id="WS-008">Prioritize the Backlog</strong>
+            <p>a ranked list everyone can see</p>
+          </div>
+          <div class="book-page book-session">
+            <span>02</span>
+            <strong data-session-id="WS-021">Make a Tough Decision</strong>
+            <p>a decision people can respect</p>
+          </div>
+          <div class="book-page book-session">
+            <span>03</span>
+            <strong data-session-id="WS-001">Find the Real Problem</strong>
+            <p>where to push first</p>
+          </div>
+          <div class="book-page book-last">
+            <strong><span data-count="sessions">29 sessions</span> · <span data-count="plays">40 plays</span></strong>
+            <p>disruptionjoe.com/playbook</p>
           </div>
         </div>
       </div>
     </section>
-    <section class="ride-slide ride-slide-comfort chicago-slide" data-slide="5" aria-hidden="true" aria-labelledby="slide-5-title">
+
+    <section class="ride-slide ride-slide-comfort ride-slide-chicago" data-slide="5" aria-hidden="true" aria-labelledby="slide-5-title">
+      <div class="chicago-backdrop" aria-hidden="true"></div>
       <div class="slide-index" aria-hidden="true">05 / Chicago</div>
       <div class="slide-copy chicago-copy">
         <h2 id="slide-5-title">Born and raised in Chicago.</h2>
         <p class="slide-lede">Happy to chat, or happy to let you ride in peace. A few things I could talk about all day:</p>
-        <ul class="comfort-list">
+        <ul class="chicago-topics">
           <li><strong>Music.</strong> My favorite is John Frusciante, but I like a little of everything, and I really dig the theory and the gear.</li>
           <li><strong>Physics and unification theories.</strong> I'm not a trained physicist, but I can go pretty deep.</li>
           <li><strong>Civic tech.</strong> Especially using AI and blockchains to build better governance.</li>
@@ -96,24 +119,27 @@
         </ul>
       </div>
     </section>
+
     <section class="ride-slide ride-slide-business pricing-slide" data-slide="6" aria-hidden="true" aria-labelledby="slide-6-title">
       <div class="slide-index" aria-hidden="true">06 / Start small</div>
       <div class="pricing-layout">
         <div class="slide-copy pricing-copy">
           <h2 id="slide-6-title">Low risk. Easy to start.</h2>
-          <p class="slide-lede">Most consultants ask for a big commitment before you've seen them work. I think that's backwards. <strong>I want to earn the next hour.</strong></p>
+          <p class="pricing-intro">Most consultants ask for a big commitment before you've seen them work. I think that's backwards. <strong>I want to earn the next hour.</strong></p>
           <p class="discovery-call">Free 30-minute discovery call</p>
-          <ol class="ride-pricing" aria-label="One-hour session pricing">
-            <li><span>First</span><strong>$20</strong></li>
-            <li><span>Second</span><strong>$50</strong></li>
-            <li><span>Third</span><strong>$100</strong></li>
-            <li><span>Fourth</span><strong>$200</strong></li>
-            <li><span>Fifth onward</span><strong>$400</strong><small>· regular rate</small></li>
-          </ol>
+          <div class="price-ramp" aria-label="First $20. Second $50. Third $100. Fourth $200. Fifth onward $400, regular rate.">
+            <span class="price-step"><span>First</span><strong>$20</strong></span><b aria-hidden="true">·</b>
+            <span class="price-step"><span>Second</span><strong>$50</strong></span><b aria-hidden="true">·</b>
+            <span class="price-step"><span>Third</span><strong>$100</strong></span><b aria-hidden="true">·</b>
+            <span class="price-step"><span>Fourth</span><strong>$200</strong></span><b aria-hidden="true">·</b>
+            <span class="price-step"><span>Fifth onward</span><strong>$400</strong></span><b aria-hidden="true">·</b>
+            <span class="regular-rate">regular rate</span>
+          </div>
         </div>
         <a class="qr-card" href="https://disruptionjoe.com/contact/?sourcePage=%2Fride%2Fslide-6&amp;intent=30-Minute%20Discovery%20Call&amp;utm_source=ride_tablet&amp;utm_medium=qr&amp;utm_campaign=ride_page&amp;utm_content=slide_6" aria-label="Contact Joe">
-          <img src="/assets/ride/qr-contact.svg" alt="QR code for disruptionjoe.com/contact" width="300" height="300">
-          <span>Contact Joe</span><strong>disruptionjoe.com/contact</strong>
+          <img src="/assets/ride/qr-contact.svg" alt="QR code for disruptionjoe.com/contact">
+          <span>Contact Joe</span>
+          <strong>disruptionjoe.com/contact</strong>
         </a>
       </div>
     </section>

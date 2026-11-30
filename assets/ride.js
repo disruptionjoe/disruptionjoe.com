@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var SLIDE_DELAY = 9000;
+  var DEFAULT_SLIDE_DELAY = 9000;
   var slides = Array.prototype.slice.call(document.querySelectorAll("[data-slide]"));
   if (!slides.length) return;
 
@@ -51,6 +51,11 @@
     if (counts) counts.textContent = data.sessions.length + " sessions · " + data.plays.length + " plays";
   }).catch(function () { /* Data failure must not interrupt the ride. */ });
 
+  function slideDelay() {
+    var configured = Number(slides[index].getAttribute("data-slide-duration"));
+    return Number.isFinite(configured) && configured >= DEFAULT_SLIDE_DELAY ? configured : DEFAULT_SLIDE_DELAY;
+  }
+
   function render(nextIndex) {
     index = (nextIndex + slides.length) % slides.length;
     slides.forEach(function (slide, slideIndex) {
@@ -77,7 +82,7 @@
     timer = window.setTimeout(function () {
       render(index + 1);
       schedule();
-    }, Math.max(SLIDE_DELAY, Number(slides[index].getAttribute("data-duration")) || 0));
+    }, slideDelay());
   }
 
   function move(change) {
@@ -87,11 +92,36 @@
 
   function setPaused(nextPaused) {
     paused = nextPaused;
+    document.body.classList.toggle("is-paused", paused);
     if (toggle) {
       toggle.textContent = paused ? "Play" : "Pause";
       toggle.setAttribute("aria-pressed", String(paused));
     }
     schedule();
+  }
+
+  function hydratePlaybook() {
+    var book = document.querySelector("[data-playbook-book]");
+    if (!book || typeof window.fetch !== "function") return;
+    window.fetch("/assets/facilitation-playbook-data.json", { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Playbook data unavailable");
+        return response.json();
+      })
+      .then(function (data) {
+        var sessions = {};
+        (data.sessions || []).forEach(function (session) { sessions[session.id] = session.title; });
+        book.querySelectorAll("[data-session-id]").forEach(function (node) {
+          var title = sessions[node.getAttribute("data-session-id")];
+          if (title) node.textContent = title;
+        });
+        book.querySelectorAll("[data-count]").forEach(function (node) {
+          var key = node.getAttribute("data-count");
+          var count = data.meta && data.meta.counts ? data.meta.counts[key] : 0;
+          if (Number.isFinite(Number(count)) && Number(count) > 0) node.textContent = count + " " + key;
+        });
+      })
+      .catch(function () { /* The matching static fallback stays visible. */ });
   }
 
   if (previous) previous.addEventListener("click", function () { move(-1); });
@@ -108,10 +138,7 @@
   });
 
   document.addEventListener("visibilitychange", schedule);
-  reducedMotion.addEventListener("change", function () {
-    if (bookPages.length) renderBook(0);
-    scheduleBook();
-  });
+  hydratePlaybook();
   render(0);
   schedule();
 })();
