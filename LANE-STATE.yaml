@@ -1,37 +1,43 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-30T18:22:38Z'
-run_ref: RUN-20261130-djc-business-card-qr-direct
-bottom_line: The business-card short URL, tracked Contact handoff and print-ready QR assets are implemented and verified; physical-device reviews remain outstanding.
-decision_default: Preserve the business-card entry point and the approved website updates, then complete the remaining physical-device reviews.
+updated_at: '2026-11-30T19:26:36Z'
+run_ref: RUN-20261130-djc-services-rebuild-direct
+bottom_line: The rebuilt Services page now names Joe's four service formats, demonstrates a Momentum Session and shows workshop paths; physical-device reviews remain outstanding.
+decision_default: Preserve the approved Services rebuild and website updates, then complete the remaining physical-device reviews.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Added the permanent /card entry point, exact 302 tracking handoff and independently decoded print-ready QR assets.
-  movement_ref: implementation-notes/RUN-20261130-business-card-qr.md
+  last_movement: Rebuilt /services around Momentum Sessions, Workshops, Offsites and AI activation with two accessible nine-card sliders.
+  movement_ref: implementation-notes/RUN-20261130-services-rebuild.md
   steering_attention: physical_tablet_and_iphone_verification
-  steering_prompt: Review /ride on the mounted tablet, then inspect Pricing and About in Safari on a physical iPhone.
-  steering_ref: implementation-notes/RUN-20261130-ride-v2.md
+  steering_prompt: Review /services, Pricing and About in Safari on a physical iPhone, and review /ride on the mounted tablet.
+  steering_ref: implementation-notes/RUN-20261130-services-rebuild.md
   light: yellow
-  reason_code: business_card_entry_verified_physical_reviews_pending
-  evidence_ref: implementation-notes/RUN-20261130-business-card-qr.md
+  reason_code: services_rebuild_verified_physical_reviews_pending
+  evidence_ref: implementation-notes/RUN-20261130-services-rebuild.md
   summary: >-
-    The permanent /card and /card/ paths now use exact 302 redirects to the
-    tracked Contact destination. GA4 receives the business_card, qr and cards
-    campaign values, Contact submissions carry sourcePage=/card, and the SVG
-    and 1200-pixel PNG QR assets independently decode to the short URL. The
-    separate physical device reviews remain.
-  evaluated_at: '2026-11-30T18:22:38Z'
-  run_ref: RUN-20261130-djc-business-card-qr-direct
+    The rebuilt Services page clearly names the four available service formats,
+    demonstrates Prioritize the Backlog move by move, offers nine workshop
+    paths, explains Offsites and AI activation, and closes on the free discovery
+    call. Desktop Chrome and iPhone-sized Safari WebKit pass; physical device
+    reviews remain.
+  evaluated_at: '2026-11-30T19:26:36Z'
+  run_ref: RUN-20261130-djc-services-rebuild-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Added a changeable printed-card conversion entry point with exact campaign and form attribution plus verified print assets.
+  progress_delta: Replaced a broad services narrative with an exact, navigable service catalogue and two verified swipeable examples.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review /ride on the mounted tablet and complete the outstanding Pricing and About iPhone check.
+  recommendation: Review /services, Pricing and About on a physical iPhone, then review /ride on the mounted tablet.
   findings:
+  - /services now appears in the approved order as opening, Momentum Sessions, Workshops, Offsites, AI activation and discovery-call closing.
+  - The Momentum Sessions slider walks through all nine approved Prioritize the Backlog cards, including the page-only Heat Map label and decision-mode closing.
+  - The Workshops slider presents all nine approved multi-session paths and outcomes in order.
+  - Both sliders use native horizontal scroll snap with touch, trackpad, keyboard and button access plus synchronized 01 / 09 counters.
+  - The 29-session and 40-play values are grounded in the public facilitation playbook data.
+  - Desktop Chrome and iPhone-sized Safari WebKit passed card traversal, anchor landing, overflow and runtime-error acceptance.
   - /card and /card/ use explicit HTTP 302 redirects rather than Vercel's default 307 or 308 behavior.
   - Both redirect rules target the exact approved Contact URL with sourcePage=/card and the business_card, qr and cards campaign values.
   - GA4 attribution checks preserve utm_source=business_card, utm_medium=qr and utm_campaign=cards while excluding form context from page location.

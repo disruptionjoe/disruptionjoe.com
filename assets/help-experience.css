@@ -1,16 +1,70 @@
-html.help-document { scroll-snap-type: y mandatory; scroll-padding-top: 4.5rem; }
-.page-services .help-screen { min-height: calc(100svh - 4.5rem); scroll-snap-align: start; scroll-snap-stop: always; padding-block: clamp(2rem, 5vh, 4rem); }
-.page-services .help-screen { grid-template-columns: minmax(0,1fr); }
-.page-services .help-screen .section-inner { width: min(var(--max),calc(100% - 2rem)); min-width: 0; }
-.page-services .help-category-grid, .page-services .help-beyond-list { min-width: 0; }
-.help-next { display: block; margin: 1.5rem auto 0; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--line); background: transparent; color: var(--gold); cursor: pointer; font: .75rem "Space Mono", monospace; }
+.help-document { scroll-padding-top: 5rem; }
+.page-services .help-section { position: relative; min-height: 0; padding-block: clamp(4.5rem, 9vw, 8rem); overflow: clip; }
+.page-services .help-section .section-inner { width: min(var(--max), calc(100% - 2rem)); min-width: 0; }
+.page-services .help-section .section-head { max-width: 58rem; }
+.page-services .help-section h1 { max-width: 12ch; font-size: clamp(3.1rem, 7vw, 7rem); }
+.page-services .help-section h2 { max-width: 14ch; font-size: clamp(2.6rem, 5.6vw, 5.2rem); }
+.page-services .help-section .lede { max-width: 54rem; color: var(--cream); font-size: clamp(1.15rem, 2vw, 1.55rem); line-height: 1.55; }
+.help-opening { min-height: calc(100svh - 4.5rem) !important; display: grid; align-items: center; }
+.help-booking-label { margin: clamp(2rem, 4vw, 3rem) 0 1rem; color: var(--gold); font: .82rem/1.4 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.help-booking-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px; list-style: none; background: rgba(216, 189, 138, .22); }
+.help-booking-links a { min-height: 7rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: clamp(1.2rem, 2.5vw, 2rem); background: linear-gradient(145deg, rgba(18, 14, 9, .98), rgba(6, 5, 3, .98)); color: var(--cream); font-size: clamp(1.05rem, 1.5vw, 1.28rem); line-height: 1.5; text-decoration: none; transition: color .2s ease, background .2s ease; }
+.help-booking-links a:hover, .help-booking-links a:focus-visible { background: rgba(216, 189, 138, .09); color: var(--gold); }
+.help-booking-links a > span:last-child { flex: 0 0 auto; color: var(--gold); font: 1.2rem "Space Mono", monospace; }
+.help-availability { margin: 1.4rem 0 0; color: var(--muted); font-size: 1rem; }
+.help-slider { position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.help-slider-topline { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; color: var(--gold); font: .75rem/1.4 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+.help-slider-hint { color: var(--muted); letter-spacing: .02em; text-transform: none; }
+.help-slider-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 52rem); gap: clamp(.8rem, 1.8vw, 1.25rem); max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.help-slider-track::-webkit-scrollbar { display: none; }
+.help-slider-track:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.help-card { min-height: clamp(20rem, 35vw, 28rem); display: flex; flex-direction: column; padding: clamp(1.4rem, 3.5vw, 3rem); border: 1px solid rgba(216, 189, 138, .32); background: linear-gradient(145deg, rgba(18, 14, 9, .98), rgba(6, 5, 3, .98)); scroll-snap-align: start; scroll-snap-stop: always; }
+.help-card-index { margin-bottom: auto; color: var(--gold); font: .78rem/1 "Space Mono", monospace; letter-spacing: .12em; }
+.help-card h3 { max-width: 18ch; margin: clamp(2rem, 6vw, 5rem) 0 1rem; color: var(--cream); font-size: clamp(1.75rem, 3.4vw, 3.25rem); line-height: 1.05; }
+.help-card h3 span { color: var(--gold); white-space: nowrap; }
+.help-card p { max-width: 48rem; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.58; }
+.help-card p + p { margin-top: 1.2rem; }
+.help-card .help-card-quote { color: var(--gold); }
+.help-card-result { padding-top: 1.25rem; border-top: 1px solid rgba(216, 189, 138, .25); color: var(--cream) !important; }
+.help-card-closing { background: linear-gradient(145deg, rgba(57, 42, 20, .82), rgba(9, 7, 4, .98)); }
+.workshop-card .workshop-path { color: var(--cream); font-weight: 700; }
+.workshop-card p:last-child { margin-top: auto; padding-top: 1.5rem; color: var(--gold); }
+.help-slider-controls { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.help-slider-controls button { width: 3rem; height: 3rem; border: 1px solid rgba(216, 189, 138, .42); background: rgba(5, 4, 3, .9); color: var(--gold); cursor: pointer; font: 1.15rem/1 "Space Mono", monospace; transition: border-color .2s ease, background .2s ease, opacity .2s ease; }
+.help-slider-controls button:hover, .help-slider-controls button:focus-visible { border-color: var(--gold); background: rgba(216, 189, 138, .1); }
+.help-slider-controls button:disabled { cursor: default; opacity: .28; }
+.help-playbook-link, .help-slider-note { max-width: 52rem; margin-top: clamp(1.7rem, 3vw, 2.5rem); color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.65; }
+.help-playbook-link p { margin-bottom: .55rem; }
+.help-text-section .section-head { max-width: 70rem; padding-left: clamp(1.2rem, 4vw, 4rem); border-left: 1px solid var(--gold); }
+.help-ai-list { max-width: 64rem; margin-top: clamp(2rem, 5vw, 4rem); border-top: 1px solid rgba(216, 189, 138, .28); }
+.help-ai-list article { display: grid; grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.6rem, 3.5vw, 2.8rem) 0; border-bottom: 1px solid rgba(216, 189, 138, .28); }
+.help-ai-list h3 { margin: 0; color: var(--cream); font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.15; }
+.help-ai-list p { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.65; }
+.help-closing { text-align: center; }
+.help-closing .section-head { margin-inline: auto; }
+.help-closing h2 { max-width: none !important; }
+.help-closing .lede { margin-inline: auto; }
+.help-closing .actions { justify-content: center; align-items: center; gap: 1.4rem; }
+.help-pricing-link { min-height: 44px; display: inline-flex; align-items: center; color: var(--gold); font-weight: 700; }
 @media (max-width: 760px) {
-  .page-services .help-category-grid, .page-services .help-beyond-list { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 90%; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .help-category-grid > *, .help-beyond-list > * { scroll-snap-align: start; scroll-snap-stop: always; }
-  .page-services .help-category-grid .field-card, .page-services .help-beyond-list li { min-height: 0; }
-  .page-services .help-screen h1, .page-services .help-screen h2 { font-size: clamp(2rem, 8vw, 3.5rem); }
+  .page-services .help-section { padding-block: 4rem; }
+  .page-services .help-section h1 { font-size: clamp(2.75rem, 13vw, 4.6rem); }
+  .page-services .help-section h2 { font-size: clamp(2.35rem, 11vw, 3.8rem); }
+  .help-opening { min-height: auto !important; padding-top: 5.5rem !important; }
+  .help-booking-links { grid-template-columns: 1fr; }
+  .help-booking-links a { min-height: 5.7rem; }
+  .help-slider-track { grid-auto-columns: 91%; }
+  .help-card { min-height: min(29rem, 62svh); padding: 1.35rem; }
+  .help-card h3 { margin-top: 2.5rem; font-size: clamp(1.7rem, 8vw, 2.45rem); }
+  .help-card p { font-size: 1rem; }
+  .help-slider-hint { max-width: 12rem; text-align: right; }
+  .help-ai-list article { grid-template-columns: 1fr; gap: .65rem; }
 }
-@media (prefers-reduced-motion: reduce) { html.help-document { scroll-behavior: auto; } }
-@media (max-width: 760px) and (max-height: 680px) {
-  html.help-document { scroll-snap-type: y proximity; }
+@media (max-width: 390px) {
+  .help-card { min-height: 29rem; }
+  .help-card h3 { font-size: 1.7rem; }
+  .help-slider-topline { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .help-booking-links a, .help-slider-controls button, .help-slider-track { scroll-behavior: auto; transition: none; }
 }
