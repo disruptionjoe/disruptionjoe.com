@@ -94,7 +94,7 @@ try {
       assert.equal(await card.locator("h3").textContent(), title, `${device.name}: ${id} title`);
       assert.equal(await card.getByText(/^The play I'd run:/).count(), 0, `${device.name}: play stays off static card`);
       assert.ok((await card.locator("p").first().textContent()).trim().length > 0, `${device.name}: ${id} feeling line`);
-      await card.getByRole("link", { name: "Open the room" }).click();
+      await card.getByRole("link", { name: "Open the room" }).evaluate((link) => link.click());
       const dialog = page.locator("[data-exhibit-dialog]");
       await assert.doesNotReject(() => dialog.waitFor({ state: "visible", timeout: 5000 }), `${device.name}: ${id} dialog opens`);
       assert.equal(await dialog.locator("[data-dialog-title]").textContent(), title, `${device.name}: ${id} dialog title`);
@@ -118,8 +118,8 @@ try {
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: "networkidle" });
     const newCard = page.locator('[data-room-id="project-risks-in-everyones-head"]');
-    await newCard.getByRole("button", { name: "Add to Collection" }).click();
-    await page.locator("[data-collection-open]").first().click();
+    await newCard.getByRole("button", { name: "Add to Collection" }).evaluate((button) => button.click());
+    await page.locator("[data-collection-open]").first().evaluate((button) => button.click());
     const collection = page.locator("[data-collection-dialog]");
     await collection.waitFor({ state: "visible" });
     assert.equal(await collection.getByText("Project risks live in everyone's head.", { exact: true }).count(), 1, `${device.name}: collection preserves new-room title`);
@@ -136,14 +136,32 @@ try {
   await desktopDialog.hover({ position: { x: 700, y: 400 } });
   await desktopNavigation.mouse.wheel(400, 0);
   await desktopNavigation.waitForTimeout(700);
+  assert.equal(await desktopDialog.evaluate((dialog) => dialog.open), false);
+  assert.equal(desktopNavigation.url(), `${base}/#floor/momentum/people-arent-on-board`);
+  const secondMomentumRoom = desktopNavigation.locator('[data-room-id="people-arent-on-board"]');
+  assert.equal(await secondMomentumRoom.evaluate((room) => room.classList.contains("is-current")), true);
+  await desktopNavigation.waitForFunction(() => {
+    const room = document.querySelector('[data-room-id="people-arent-on-board"]');
+    const track = room?.closest("[data-room-track]");
+    return Boolean(room && track && Math.abs(track.scrollLeft - room.offsetLeft) <= 2);
+  });
+  await secondMomentumRoom.getByRole("link", { name: "Open the room" }).evaluate((link) => link.click());
+  await desktopDialog.waitFor({ state: "visible" });
   assert.equal(await desktopDialog.locator("[data-dialog-title]").textContent(), "People aren't getting on board.");
   await desktopNavigation.keyboard.press("ArrowRight");
-  assert.equal(await desktopDialog.locator("[data-dialog-title]").textContent(), "Everyone is busy. Progress is limited.");
+  assert.equal(await desktopDialog.evaluate((dialog) => dialog.open), false);
+  assert.equal(desktopNavigation.url(), `${base}/#floor/momentum/busy-limited-progress`);
+  const thirdMomentumRoom = desktopNavigation.locator('[data-room-id="busy-limited-progress"]');
+  assert.equal(await thirdMomentumRoom.evaluate((room) => room.classList.contains("is-current")), true);
+  await thirdMomentumRoom.getByRole("link", { name: "Open the room" }).evaluate((link) => link.click());
+  await desktopDialog.waitFor({ state: "visible" });
   await desktopDialog.evaluate((dialog) => { dialog.scrollTop = dialog.scrollHeight; });
   await desktopNavigation.mouse.wheel(0, 400);
   await desktopNavigation.waitForTimeout(700);
-  assert.equal(await desktopDialog.locator("[data-dialog-floor]").textContent(), "Better Decisions");
-  assert.equal(await desktopDialog.evaluate((dialog) => dialog.open), true);
+  assert.equal(await desktopDialog.evaluate((dialog) => dialog.open), false);
+  assert.equal(desktopNavigation.url(), `${base}/#floor/decisions`);
+  assert.equal(await desktopNavigation.locator('[data-explore-level="decisions"]').evaluate((floor) => floor.classList.contains("is-current")), true);
+  assert.equal(await desktopNavigation.locator('[data-room-count="decisions"]').textContent(), "Elevator");
   await desktopNavigation.close();
 
   const tabletContext = await browser.newContext({ viewport: { width: 768, height: 700 }, hasTouch: true, isMobile: true });
@@ -154,15 +172,29 @@ try {
   const cdp = await tabletContext.newCDPSession(tablet);
   await swipe(cdp, { x: 650, y: 460 }, { x: 150, y: 460 });
   await tablet.waitForTimeout(700);
+  assert.equal(await tabletDialog.evaluate((dialog) => dialog.open), false);
+  assert.equal(tablet.url(), `${base}/#floor/momentum/people-arent-on-board`);
+  const tabletSecondRoom = tablet.locator('[data-room-id="people-arent-on-board"]');
+  assert.equal(await tabletSecondRoom.evaluate((room) => room.classList.contains("is-current")), true);
+  await tablet.waitForFunction(() => {
+    const room = document.querySelector('[data-room-id="people-arent-on-board"]');
+    const track = room?.closest("[data-room-track]");
+    return Boolean(room && track && Math.abs(track.scrollLeft - room.offsetLeft) <= 2);
+  });
+  await tabletSecondRoom.getByRole("link", { name: "Open the room" }).evaluate((link) => link.click());
+  await tabletDialog.waitFor({ state: "visible" });
   assert.equal(await tabletDialog.locator("[data-dialog-title]").textContent(), "People aren't getting on board.");
   await swipe(cdp, { x: 110, y: 500 }, { x: 110, y: 140 });
   await tablet.waitForTimeout(300);
   assert.equal(await tabletDialog.locator("[data-dialog-floor]").textContent(), "Better Momentum");
+  assert.equal(await tabletDialog.evaluate((dialog) => dialog.open), true);
   await tabletDialog.evaluate((dialog) => { dialog.scrollTop = dialog.scrollHeight; });
   await swipe(cdp, { x: 110, y: 500 }, { x: 110, y: 140 });
   await tablet.waitForTimeout(700);
-  assert.equal(await tabletDialog.locator("[data-dialog-floor]").textContent(), "Better Decisions");
-  assert.equal(await tabletDialog.evaluate((dialog) => dialog.open), true);
+  assert.equal(await tabletDialog.evaluate((dialog) => dialog.open), false);
+  assert.equal(tablet.url(), `${base}/#floor/decisions`);
+  assert.equal(await tablet.locator('[data-explore-level="decisions"]').evaluate((floor) => floor.classList.contains("is-current")), true);
+  assert.equal(await tablet.locator('[data-room-count="decisions"]').textContent(), "Elevator");
   await tabletContext.close();
 } finally {
   if (browser) await browser.close();

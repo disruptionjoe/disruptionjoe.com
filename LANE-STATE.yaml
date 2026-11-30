@@ -1,36 +1,41 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-30T17:44:23Z'
-run_ref: RUN-20261130-djc-ride-rebuild-v2-direct
-bottom_line: The approved six-slide /ride experience is rebuilt and verified at tablet and phone sizes; physical-device review remains outstanding.
-decision_default: Preserve the approved /ride, Pricing and About updates and complete the remaining physical-device reviews.
+updated_at: '2026-11-30T18:11:55Z'
+run_ref: RUN-20261130-djc-closed-room-navigation-direct
+bottom_line: Explore Challenges now returns sideways movement to a closed adjacent room and vertical movement to the next floor's elevator; physical-device reviews remain outstanding.
+decision_default: Preserve the corrected Explore Challenges navigation and the approved /ride, Pricing and About updates, then complete the remaining physical-device reviews.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Rebuilt /ride as the approved six-slide comfort and business sequence with Playbook animation and two tracked QR handoffs.
-  movement_ref: implementation-notes/RUN-20261130-ride-v2.md
+  last_movement: Corrected open-room movement so adjacent rooms stay closed and adjacent floors begin at their elevators.
+  movement_ref: implementation-notes/RUN-20261130-closed-room-navigation.md
   steering_attention: physical_tablet_and_iphone_verification
   steering_prompt: Review /ride on the mounted tablet, then inspect Pricing and About in Safari on a physical iPhone.
   steering_ref: implementation-notes/RUN-20261130-ride-v2.md
   light: yellow
-  reason_code: ride_and_commercial_updates_verified_physical_devices_pending
-  evidence_ref: implementation-notes/RUN-20261130-ride-v2.md
+  reason_code: explore_navigation_corrected_physical_reviews_pending
+  evidence_ref: implementation-notes/RUN-20261130-closed-room-navigation.md
   summary: >-
-    The unlisted /ride route now alternates three comfort and three business
-    slides with the approved copy, responsive layouts, a lightweight Playbook
-    animation, two verified QR payloads and preserved analytics. Browser QA
-    passed six tablet and phone viewports. Physical device review remains.
-  evaluated_at: '2026-11-30T17:44:23Z'
-  run_ref: RUN-20261130-djc-ride-rebuild-v2-direct
+    The regular website's Explore Challenges experience now closes an open
+    dynamic room before horizontal or vertical movement. Sideways movement
+    lands on the adjacent static room and vertical movement lands at the next
+    floor's elevator. Browser acceptance passed desktop, phone and touch-tablet
+    input paths. The separate physical device reviews remain.
+  evaluated_at: '2026-11-30T18:11:55Z'
+  run_ref: RUN-20261130-djc-closed-room-navigation-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Replaced the earlier /ride sequence with the complete November 30 v2 brief and verified its kiosk presentation.
+  progress_delta: Replaced open-room-to-open-room movement with closed static room and elevator destinations across keyboard, touch and wheel input.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
   recommendation: Review /ride on the mounted tablet and complete the outstanding Pricing and About iPhone check.
   findings:
+  - Open-room horizontal movement now closes the dynamic display and lands on the adjacent room's static screen.
+  - A horizontally reached room must be opened again before its dynamic display appears.
+  - Open-room vertical movement now closes the dynamic display and lands at the adjacent floor's elevator.
+  - Chrome acceptance covered all 31 rooms plus keyboard, wheel and touch navigation at desktop, phone and tablet sizes with no console errors.
   - /ride now alternates Welcome, Invitation, Music, Playbook, Chicago and Start small with the approved copy word for word.
   - Welcome uses the existing optimized Joe headshot; Chicago uses the existing architectural skyline asset with a dark text overlay.
   - Playbook names and the 29 session / 40 play counts resolve from the public Facilitation Playbook data; the 15-second slide dwell covers a complete 13.5-second page cycle.

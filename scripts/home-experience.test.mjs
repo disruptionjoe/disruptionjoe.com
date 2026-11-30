@@ -568,11 +568,11 @@ test("vertical floor travel returns to the elevator and drives its doors", async
   assert.match(museum, /function updateVerticalDoorOpening\(\)/);
 });
 
-test("open challenge placards support room and floor navigation", async () => {
+test("open challenge navigation returns to closed rooms and floor elevators", async () => {
   const [script, css] = await Promise.all([read("assets/home-experience.js"), read("assets/home-experience.css")]);
-  assert.match(script, /function moveOpenExhibitRoom\(direction\)/);
-  assert.match(script, /function moveOpenExhibitFloor\(direction\)/);
-  assert.match(script, /function refreshOpenExhibit\(resetScroll\)/);
+  assert.match(script, /function moveOpenExhibitRoom\(direction\)[\s\S]*?closeExhibit\(false\)[\s\S]*?scrollRoomTo\(state\.floor, next, true\)[\s\S]*?replaceHash\(roomHash\(state\.floor, next\)\)/);
+  assert.match(script, /function moveOpenExhibitFloor\(direction\)[\s\S]*?closeExhibit\(false\)[\s\S]*?setExploreLevel\(nextFloor, true\)[\s\S]*?scrollRoomTo\(nextFloor, 0, true\)[\s\S]*?replaceHash\(roomHash\(nextFloor, 0\)\)/);
+  assert.doesNotMatch(script, /function refreshOpenExhibit/);
   assert.match(script, /exhibitDialog\.addEventListener\("touchstart"/);
   assert.match(script, /exhibitDialog\.addEventListener\("touchmove"/);
   assert.match(script, /exhibitDialog\.addEventListener\("touchend"/);

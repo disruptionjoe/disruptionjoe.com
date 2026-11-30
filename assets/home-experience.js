@@ -640,25 +640,17 @@
     if (updateHash) replaceHash(roomHash(state.floor, state.room));
   }
 
-  function refreshOpenExhibit(resetScroll) {
-    var floor = floors[state.floor];
-    var exhibit = floor && floor.exhibits[state.room - 1];
-    if (!exhibit || !renderDialog(state.floor, exhibit.id)) return false;
-    if (resetScroll) exhibitDialog.scrollTop = 0;
-    replaceHash(exhibitHash(state.floor, state.room));
-    announce(floor.title + ": " + exhibit.title);
-    trackAnalytics("challenge_view", { floor_id: state.floor, challenge_id: exhibit.id });
-    return true;
-  }
-
   function moveOpenExhibitRoom(direction) {
     if (!exhibitDialog.open || !floors[state.floor]) return false;
     var trackState = trackStates[state.floor];
     var next = Math.max(1, Math.min(trackState.cards.length - 1, state.room + direction));
     if (next === state.room) return false;
-    scrollRoomTo(state.floor, next, false);
+    closeExhibit(false);
+    scrollRoomTo(state.floor, next, true);
+    replaceHash(roomHash(state.floor, next));
+    announce(floors[state.floor].title + ": " + floors[state.floor].exhibits[next - 1].title);
     pulse(4);
-    return refreshOpenExhibit(true);
+    return true;
   }
 
   function moveOpenExhibitFloor(direction) {
@@ -667,13 +659,14 @@
     var nextIndex = Math.max(0, Math.min(floorOrder.length - 1, currentIndex + direction));
     if (nextIndex === currentIndex) return false;
     var nextFloor = floorOrder[nextIndex];
-    var nextRoom = Math.max(1, Math.min(floors[nextFloor].exhibits.length, state.room || 1));
+    closeExhibit(false);
     setExploreLevel(nextFloor, true);
     holdExploreTarget(exploreOrder.indexOf(nextFloor));
     exploreStack.scrollTo({ top: trackStates[nextFloor].section.offsetTop, behavior: scrollBehavior() });
-    scrollRoomTo(nextFloor, nextRoom, false);
-    pulse(5);
-    return refreshOpenExhibit(true);
+    scrollRoomTo(nextFloor, 0, true);
+    replaceHash(roomHash(nextFloor, 0));
+    announce(floors[nextFloor].title + ": Elevator");
+    return true;
   }
 
   function renderCollection() {
