@@ -46,8 +46,10 @@ button, a { font: inherit; }
 
 .ride-slide {
   display: grid;
-  align-items: center;
-  padding: clamp(3.8rem, 7vh, 6rem) clamp(3.4rem, 7vw, 8rem) clamp(5.4rem, 10vh, 7rem);
+  align-items: safe center;
+  overflow-y: auto;
+  bottom: 3.5rem;
+  padding: clamp(3.8rem, 7vh, 6rem) clamp(3.4rem, 7vw, 8rem) 2rem;
   visibility: hidden;
   opacity: 0;
   transition: opacity 520ms ease;
@@ -61,57 +63,37 @@ button, a { font: inherit; }
 .slide-copy { position: relative; z-index: 2; max-width: 58rem; }
 .slide-copy-centered { justify-self: center; max-width: 70rem; text-align: center; }
 .slide-kicker { margin: 0 0 clamp(.7rem, 2vh, 1.2rem); color: var(--gold); font: 700 clamp(.78rem, 1.4vw, 1.05rem)/1.3 "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
-h1, h2 { margin: 0; max-width: 17ch; font-size: clamp(3.2rem, 7.2vw, 7.8rem); line-height: .95; letter-spacing: -.058em; text-wrap: balance; }
-h1 { font-size: clamp(5rem, 12vw, 12rem); }
+h1, h2 { margin: 0; max-width: 22ch; font-size: clamp(2rem, 4.2vw, 4.4rem); line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
 .slide-copy-centered h1, .slide-copy-centered h2 { margin-inline: auto; }
-.slide-lede { margin: clamp(1.1rem, 2.6vh, 2rem) 0 0; max-width: 34ch; color: var(--muted); font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.2; text-wrap: balance; }
+.slide-lede { margin: 1.1rem 0 0; max-width: 58ch; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.5rem); line-height: 1.45; }
 .slide-copy-centered .slide-lede { margin-inline: auto; }
 
-.welcome-mark { position: absolute; width: min(23vw, 17rem); aspect-ratio: 1; left: 8%; top: 50%; transform: translateY(-50%) rotate(45deg); border: 1px solid var(--line); }
-.welcome-mark span { position: absolute; inset: 18%; border: 1px solid var(--line); }
-.welcome-mark span:nth-child(2) { inset: 36%; background: var(--gold); }
-.welcome-mark span:nth-child(3) { inset: -18%; border-radius: 50%; border-color: rgba(216, 189, 138, .12); }
 
 .business-layout, .pricing-layout { width: min(100%, 86rem); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 22rem); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
-.business-layout h2 { font-size: clamp(2.7rem, 5.2vw, 5.8rem); }
-.no-pitch-note { display: flex; align-items: center; gap: .85rem; margin: clamp(1.3rem, 3vh, 2.2rem) 0 0; color: var(--cream); font-size: clamp(1.1rem, 1.9vw, 1.7rem); }
-.no-pitch-note span { width: 2.6rem; height: 1px; background: var(--gold); }
 
 .qr-card { position: relative; z-index: 3; display: grid; justify-items: center; padding: clamp(1rem, 2.1vw, 1.6rem); color: var(--cream); text-decoration: none; border: 1px solid rgba(216, 189, 138, .48); background: rgba(12, 9, 5, .94); box-shadow: 0 1.2rem 5rem rgba(0, 0, 0, .45); }
 .qr-card::before, .qr-card::after { content: ""; position: absolute; width: 1.5rem; height: 1.5rem; border-color: var(--gold); }
 .qr-card::before { left: -.4rem; top: -.4rem; border-left: 2px solid; border-top: 2px solid; }
 .qr-card::after { right: -.4rem; bottom: -.4rem; border-right: 2px solid; border-bottom: 2px solid; }
-.qr-card img { display: block; width: min(100%, 18rem); aspect-ratio: 1; padding: .5rem; background: #fff; }
+.qr-card img { display: block; width: min(100%, 244px); height: auto; aspect-ratio: 1; background: #fff; }
 .qr-card span { margin-top: 1rem; color: var(--gold); font-weight: 700; font-size: clamp(1.05rem, 1.7vw, 1.45rem); text-align: center; }
 .qr-card strong { margin-top: .3rem; color: var(--muted); font: 400 clamp(.58rem, .9vw, .78rem)/1.35 "Space Mono", monospace; text-align: center; }
 
-.amenities-copy { width: min(100%, 72rem); margin: auto; }
-.amenities-copy h2 { font-size: clamp(4rem, 9vw, 9rem); }
-.amenities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: clamp(2rem, 5vh, 4rem) 0 0; padding: 1px; list-style: none; background: var(--line); }
-.amenities li { min-height: clamp(9rem, 22vh, 15rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1.2rem, 2.4vw, 2rem); background: rgba(7, 5, 3, .94); }
-.amenities span, .capability-list span { color: var(--gold); font: 700 .72rem/1.3 "Space Mono", monospace; letter-spacing: .12em; }
-.amenities strong { font-size: clamp(1.3rem, 2.4vw, 2.2rem); line-height: 1.1; }
 
-.capability-list { display: grid; gap: 1px; margin: clamp(1.5rem, 3.5vh, 2.5rem) 0 0; padding: 1px; list-style: none; background: var(--line); }
-.capability-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .8rem; padding: clamp(1rem, 2.1vw, 1.6rem); background: rgba(7, 5, 3, .95); }
-.capability-list strong { font-size: clamp(1.15rem, 2vw, 1.8rem); line-height: 1.15; }
 
-.music-copy h2 { font-size: clamp(3.7rem, 8.5vw, 9rem); }
-.sound-lines { position: absolute; left: 7%; right: 7%; top: 50%; display: flex; justify-content: space-between; align-items: center; opacity: .26; }
+.sound-lines { position: absolute; left: 7%; right: 7%; top: 50%; transform: translateY(-50%); display: flex; justify-content: space-between; align-items: center; opacity: .26; }
 .sound-lines i { width: 1px; height: 14vh; background: var(--gold); }
 .sound-lines i:nth-child(2), .sound-lines i:nth-child(6) { height: 30vh; }
 .sound-lines i:nth-child(3), .sound-lines i:nth-child(5) { height: 48vh; }
 .sound-lines i:nth-child(4) { height: 66vh; }
 
-.pricing-layout { grid-template-columns: minmax(0, 1fr) clamp(14rem, 21vw, 19rem); gap: clamp(1.6rem, 4vw, 4.5rem); }
-.pricing-copy h2 { font-size: clamp(2.8rem, 5vw, 5.5rem); }
+.pricing-layout { grid-template-columns: minmax(0, 1fr) clamp(18rem, 29vw, 22rem); gap: clamp(1.6rem, 4vw, 4.5rem); }
 .discovery-call { display: inline-block; margin: 1.2rem 0 0; padding: .55rem .8rem; color: var(--black); background: var(--gold); font: 700 clamp(.7rem, 1vw, .88rem)/1.2 "Space Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
 .ride-pricing { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: clamp(1.2rem, 2.8vh, 2rem) 0 0; padding: 1px; list-style: none; background: var(--line); }
 .ride-pricing li { min-width: 0; padding: clamp(.7rem, 1.4vw, 1.1rem); background: rgba(8, 6, 4, .96); }
 .ride-pricing span { display: block; color: var(--muted); font: 400 clamp(.56rem, .85vw, .72rem)/1.3 "Space Mono", monospace; text-transform: uppercase; }
 .ride-pricing strong { display: block; margin-top: .5rem; font-size: clamp(1.55rem, 3vw, 2.8rem); letter-spacing: -.05em; }
 .ride-pricing li:last-child strong { color: var(--gold); }
-.pricing-caption { margin: .8rem 0 0; color: var(--muted); font-size: clamp(.9rem, 1.4vw, 1.15rem); }
 
 .ride-status { position: fixed; z-index: 5; left: clamp(3rem, 6vw, 7rem); right: clamp(3rem, 6vw, 7rem); bottom: clamp(1.7rem, 3.5vh, 2.8rem); display: grid; grid-template-columns: auto minmax(5rem, 1fr) auto; gap: 1.2rem; align-items: center; color: var(--muted); font: 700 clamp(.58rem, .85vw, .72rem)/1.2 "Space Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
 .ride-brand { display: flex; align-items: center; gap: .65rem; color: var(--cream); }
@@ -127,29 +109,76 @@ h1 { font-size: clamp(5rem, 12vw, 12rem); }
 .keyboard-help { position: fixed; z-index: 5; left: 50%; bottom: clamp(.35rem, 1vh, .8rem); margin: 0; transform: translateX(-50%); color: rgba(199, 187, 168, .36); font: 400 .55rem/1.2 "Space Mono", monospace; white-space: nowrap; }
 
 @media (max-width: 900px), (max-height: 620px) {
-  .ride-slide { padding: 3.2rem 3.5rem 4.5rem; }
+  .ride-slide { padding: 5rem 3rem 1.5rem; }
   .slide-index { top: 2rem; left: 2.5rem; }
-  .business-layout, .pricing-layout { grid-template-columns: minmax(0, 1fr) min(24vw, 14rem); gap: 2rem; }
+  .business-layout, .pricing-layout { grid-template-columns: minmax(0, 1fr) 18rem; gap: 2rem; }
   .qr-card { padding: .8rem; }
   .qr-card span { margin-top: .6rem; }
-  .amenities { margin-top: 1.4rem; }
-  .amenities li { min-height: 8rem; }
   .ride-status { left: 2.5rem; right: 2.5rem; bottom: 1.35rem; }
   .ride-controls { top: 1.6rem; right: 2.2rem; }
 }
 
 @media (orientation: portrait) {
-  .ride-slide { padding: 5rem 2rem 6rem; }
+  .ride-slide { padding: 5rem 2rem 2rem; }
   .business-layout, .pricing-layout { grid-template-columns: 1fr; gap: 1.4rem; }
-  .qr-card { grid-template-columns: 8rem 1fr; justify-items: start; align-items: center; column-gap: 1rem; }
+  .qr-card { grid-template-columns: 16rem 1fr; justify-items: start; align-items: center; column-gap: 1rem; }
   .qr-card img { grid-row: 1 / 3; }
   .qr-card span, .qr-card strong { margin: 0; text-align: left; }
-  .amenities { grid-template-columns: 1fr; }
-  .amenities li { min-height: auto; flex-direction: row; }
   .ride-pricing { grid-template-columns: repeat(5, 1fr); }
-  .welcome-mark, .keyboard-help { display: none; }
+  .keyboard-help { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* The six-slide passenger experience uses the existing shell and QR component. */
+.welcome-layout { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; width: min(100%, 78rem); margin: auto; }
+.joe-portrait { display: block; width: 100%; height: auto; max-height: 45vh; object-fit: cover; object-position: center 25%; border: 1px solid var(--line); }
+.comfort-list { padding-left: 1.2em; margin: 1.1rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.75vw, 1.45rem); line-height: 1.45; }
+.comfort-list li + li { margin-top: .65rem; }
+.slide-lede strong, .comfort-list strong { color: var(--cream); }
+.music-copy { width: min(100%, 58rem); margin: auto; }
+.quiet-note { margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
+.chicago-slide { background: linear-gradient(90deg, rgba(5,4,3,.96), rgba(5,4,3,.72)), url("/assets/method/ai-enablement-architecture-chicago-4.jpg") center 48% / cover; }
+.chicago-copy { width: min(100%, 66rem); margin: auto; }
+.ride-pricing small { display: block; color: var(--muted); font-size: .65rem; margin-top: .4rem; }
+.playbook-preview { position: relative; z-index: 2; perspective: 1000px; }
+.book-pages { position: relative; min-height: 22rem; }
+.book-page { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 1.8rem 1.4rem 1.8rem 2rem; border: 1px solid var(--gold); border-left: .65rem solid var(--amber); background: var(--cream); color: var(--black); transform-origin: left center; transform: rotateY(80deg); opacity: 0; visibility: hidden; transition: transform .6s ease, opacity .3s ease, visibility .6s; backface-visibility: hidden; }
+.book-page.is-current { transform: rotateY(0); opacity: 1; visibility: visible; }
+.book-page strong { font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.15; letter-spacing: -.035em; }
+.book-page p { font-size: clamp(.9rem, 1.3vw, 1.15rem); line-height: 1.4; }
+.book-cover { background: var(--black-soft); color: var(--gold); }
+.book-last p { overflow-wrap: anywhere; font-size: .85rem; }
+@media (orientation: portrait) and (min-width: 600px) {
+  .business-layout, .pricing-layout { max-width: 42rem; }
+  .playbook-preview { width: 17rem; justify-self: center; }
+  .book-pages { min-height: 20rem; }
+}
+@media (max-width: 599px) {
+  .ride-slide { padding: 4.5rem 1.4rem 1.5rem; align-items: safe center; }
+  .ride-slide::after { inset: 3.7rem .7rem .5rem; }
+  .slide-index { top: 1.4rem; left: 1.4rem; font-size: .6rem; }
+  .ride-controls { top: 1rem; right: 1.1rem; }
+  .ride-status { left: 1.4rem; right: 1.4rem; gap: .6rem; font-size: .55rem; }
+  .welcome-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .joe-portrait { width: 7rem; height: 8rem; }
+  h1, h2 { font-size: 2rem; }
+  .slide-lede, .comfort-list { font-size: 1rem; line-height: 1.4; }
+  .business-layout, .pricing-layout { grid-template-columns: 1fr; gap: 1.3rem; }
+  .qr-card { grid-template-columns: 1fr; justify-items: center; gap: .5rem; }
+  .qr-card img { grid-row: auto; width: min(100%, 244px); }
+  .qr-card span, .qr-card strong { text-align: center; }
+  .qr-card strong { overflow-wrap: anywhere; }
+  .ride-pricing li { padding: .6rem .3rem; }
+  .ride-pricing strong { font-size: 1.2rem; }
+  .ride-pricing small { font-size: .6rem; }
+  .book-pages { min-height: 13rem; }
+  .book-page { padding: 1.2rem 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-pages { display: grid; gap: .6rem; min-height: 0; }
+  .book-page { display: none; }
+  .book-cover, .book-last { display: flex; position: relative; min-height: 8rem; transform: none; visibility: visible; opacity: 1; }
 }

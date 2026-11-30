@@ -43,18 +43,32 @@ test("pricing matches current owner truth", async () => {
   assert.match(ride, /I want to earn the next hour\./);
 });
 
-test("three local QR handoffs carry allowlisted per-slide source tags", async () => {
+test("two local QR handoffs carry allowlisted per-slide source tags", async () => {
   const html = await read("ride/index.html");
-  const qrAssets = ["qr-overview.svg", "qr-work.svg", "qr-contact.svg"];
+  const qrAssets = ["qr-overview.svg", "qr-contact.svg"];
   for (const asset of qrAssets) {
     const svg = await read("assets/ride/" + asset);
     assert.match(svg, /<svg/);
   }
-  for (const slide of [2, 4, 6]) assert.match(html, new RegExp(`utm_content=slide_${slide}`));
-  assert.equal((html.match(/utm_source=ride_tablet/g) || []).length, 3);
-  assert.equal((html.match(/utm_medium=qr/g) || []).length, 3);
-  assert.equal((html.match(/utm_campaign=ride_page/g) || []).length, 3);
+  for (const slide of [2, 6]) assert.match(html, new RegExp(`utm_content=slide_${slide}`));
+  assert.doesNotMatch(html, /qr-work|utm_content=slide_4/);
+  assert.equal((html.match(/utm_source=ride_tablet/g) || []).length, 2);
+  assert.equal((html.match(/utm_medium=qr/g) || []).length, 2);
+  assert.equal((html.match(/utm_campaign=ride_page/g) || []).length, 2);
   assert.match(html, /sourcePage=%2Fride%2Fslide-6/);
+});
+
+test("playbook fallback matches public data and allows a full flip cycle", async () => {
+  const [html, client, raw] = await Promise.all([read("ride/index.html"), read("assets/ride.js"), read("assets/facilitation-playbook-data.json")]);
+  const data = JSON.parse(raw);
+  for (const [, id, title] of html.matchAll(/data-session-id="([^"]+)">([^<]+)</g)) {
+    assert.equal(data.sessions.find(session => session.id === id)?.title, title);
+  }
+  assert.ok(html.includes(`${data.sessions.length} sessions · ${data.plays.length} plays`));
+  const pages = (html.match(/data-book-page/g) || []).length;
+  const delay = Number(client.match(/BOOK_DELAY = (\d+)/)[1]);
+  const duration = Number(html.match(/data-slide="4" data-duration="(\d+)"/)[1]);
+  assert.ok(duration >= pages * delay);
 });
 
 test("slideshow timing, manual controls, keyboard and visibility pause are present", async () => {

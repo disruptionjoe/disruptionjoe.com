@@ -1,35 +1,40 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-30T17:23:24Z'
-run_ref: RUN-20261130-pricing-rewrite
-bottom_line: Pricing uses the approved Momentum Sessions copy and three-row prepaid table; physical iPhone Safari review remains outstanding.
-decision_default: Preserve the approved Pricing and About updates and inspect them on the owner's iPhone after deployment.
+updated_at: '2026-11-30T17:34:00Z'
+run_ref: RUN-20261130-ride-v2
+bottom_line: Ride now alternates six approved comfort and business slides with a data-backed playbook animation and two tagged QR handoffs.
+decision_default: Review Ride on the car tablet; prior Pricing and About physical iPhone checks remain outstanding.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Applied approved Pricing copy, simplified prepaid rates to three table rows, and removed the Using your hours section.
-  movement_ref: implementation-notes/RUN-20261130-pricing-rewrite.md
+  last_movement: Rebuilt the six Ride slides with approved copy, existing portrait and Chicago illustration, a lightweight book preview and preserved QR attribution.
+  movement_ref: implementation-notes/RUN-20261130-ride-v2.md
   steering_attention: physical_iphone_verification
-  steering_prompt: Inspect Pricing and About in Safari on a physical iPhone; automated phone-sized WebKit checks passed.
-  steering_ref: implementation-notes/RUN-20261130-pricing-rewrite.md
+  steering_prompt: Review Ride on the car tablet; Pricing and About still need their earlier requested physical iPhone Safari checks.
+  steering_ref: implementation-notes/RUN-20261130-ride-v2.md
   light: yellow
-  reason_code: pricing_verified_physical_iphone_pending
-  evidence_ref: implementation-notes/RUN-20261130-pricing-rewrite.md
+  reason_code: ride_verified_prior_physical_iphone_checks_pending
+  evidence_ref: implementation-notes/RUN-20261130-ride-v2.md
   summary: >-
-    Pricing now has four sections with the exact approved narrative and rates.
-    Desktop Chrome and phone-sized WebKit verified copy, table fit and incoming
-    links at the top of the page. Physical iPhone Safari remains unverified.
-  evaluated_at: '2026-11-30T17:23:24Z'
-  run_ref: RUN-20261130-pricing-rewrite
+    Ride preserves noindex, shared analytics, controls and ordinary auto-advance.
+    The playbook flips every 2.8 seconds during a 15-second slide, with a static
+    reduced-motion alternative. Tablet and phone browser checks passed.
+  evaluated_at: '2026-11-30T17:34:00Z'
+  run_ref: RUN-20261130-ride-v2
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Replaced Pricing's verbose blocks and usage section with the approved concise copy and rate table.
+  progress_delta: Updated the passenger experience to the approved six-slide sequence and current Momentum Sessions positioning.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review live Pricing and About on a physical iPhone in Safari.
+  recommendation: Review Ride on the car tablet; retain the outstanding Pricing and About physical iPhone checks.
   findings:
+  - Ride alternates Welcome, Invitation, Music, Playbook, Chicago and Start small with Joe's approved copy.
+  - Playbook names and counts load from the public JSON with matching static fallbacks; reduced motion displays only the cover and last page.
+  - Only slides 2 and 6 have QR cards; their existing tagged URLs remain correct and the old Services QR is no longer displayed.
+  - All six slides fit portrait and landscape tablet viewports; short phones can scroll within a slide to reach all content without horizontal overflow.
+  - Ride browser checks cover 1024x768, 768x1024, 1180x820, 390x844 and 320x568; manual controls, looping, pause, reduced motion and blocked analytics passed.
   - Pricing matches the November 30 approved copy, including prepaid scheduling priority; all five individual rates and both prepaid rates remain unchanged.
   - The header, menu, footer and closing section remain byte-for-byte unchanged; Home and Services pricing links already open /pricing/ at the top.
   - Pricing passed desktop Chrome at 1440px and WebKit at 320px and 390px with no table or page horizontal overflow and no uncaught runtime errors.
@@ -120,8 +125,8 @@ lanes:
   - Desktop, tablet, and 320-pixel mobile acceptance passed without horizontal overflow or console errors.
   - Thinking Museum, Method, and other legacy or standalone routes were not placed inside the commercial shell.
   options:
-  - {label: A, recommended: true, action: Inspect deployed Pricing and About on a physical iPhone in Safari.}
-  decision_default: Preserve the approved Pricing and About copy and complete the physical-device check.
+  - {label: A, recommended: true, action: Review Ride on the car tablet and complete the outstanding Pricing and About physical iPhone checks.}
+  decision_default: Preserve the approved Ride experience and complete the outstanding device checks.
   needs_joe: true
 - lane_id: A
   work_status: thin
