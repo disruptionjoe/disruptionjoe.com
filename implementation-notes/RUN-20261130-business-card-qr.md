@@ -41,6 +41,13 @@ destination can change later without a permanent browser redirect cache.
 - Redirect, attribution and asset unit checks: 8 of 8 passed.
 - Contact browser acceptance passed with `sourcePage=/card`, the approved
   intent and all three GA4 campaign values.
+- Live `www.disruptionjoe.com/card` and `/card/` both returned HTTP 302 with
+  the exact approved Location header. The printed apex URL first follows the
+  site's existing temporary host redirect to `www`, then receives the 302 card
+  redirect.
+- A live browser journey through `https://disruptionjoe.com/card` reached the
+  attributed Contact URL and produced the expected intercepted form payload
+  without sending an inquiry.
 - Both the SVG render and the committed PNG independently decoded to exactly
   `https://disruptionjoe.com/card`.
 - PNG inspection confirmed 1200 by 1200 pixels, one-bit grayscale and exactly

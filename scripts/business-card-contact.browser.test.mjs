@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 
 const base = "http://127.0.0.1:4173";
 const query = "sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
+const startUrl = process.env.CARD_TEST_URL || `${base}/contact/?${query}`;
 
 async function waitForServer() {
   for (let attempt = 0; attempt < 50; attempt += 1) {
@@ -16,14 +17,14 @@ async function waitForServer() {
   throw new Error("local preview did not start");
 }
 
-const server = spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], {
+const server = process.env.CARD_TEST_URL ? null : spawn("python3", ["-m", "http.server", "4173", "--bind", "127.0.0.1"], {
   cwd: new URL("../", import.meta.url),
   stdio: "ignore"
 });
 
 let browser;
 try {
-  await waitForServer();
+  if (server) await waitForServer();
   browser = await chromium.launch({
     headless: true,
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
@@ -45,7 +46,14 @@ try {
     await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, accepted: true }) });
   });
 
-  await page.goto(`${base}/contact/?${query}`, { waitUntil: "networkidle" });
+  await page.goto(startUrl, { waitUntil: "networkidle" });
+  const loadedUrl = new URL(page.url());
+  assert.equal(loadedUrl.pathname, "/contact/");
+  assert.equal(loadedUrl.searchParams.get("sourcePage"), "/card");
+  assert.equal(loadedUrl.searchParams.get("intent"), "30-Minute Discovery Call");
+  assert.equal(loadedUrl.searchParams.get("utm_source"), "business_card");
+  assert.equal(loadedUrl.searchParams.get("utm_medium"), "qr");
+  assert.equal(loadedUrl.searchParams.get("utm_campaign"), "cards");
   await page.getByLabel("Name").fill("Business Card QA");
   await page.getByLabel("Email").fill("card-qa@example.com");
   await page.getByRole("button", { name: "Send Message" }).click();
@@ -61,7 +69,7 @@ try {
   assert.deepEqual(errors, []);
 } finally {
   if (browser) await browser.close();
-  server.kill("SIGTERM");
+  if (server) server.kill("SIGTERM");
 }
 
 console.log("Business card contact attribution browser acceptance passed.");
