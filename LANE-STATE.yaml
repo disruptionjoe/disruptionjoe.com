@@ -1,35 +1,38 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-24T20:06:05Z'
-run_ref: RUN-20261124-playbook-books
-bottom_line: How I Can Help links to the dedicated playbook; books and pages provide direct browsing with optional filters.
-decision_default: Preserve the complete catalogue and review the updated live browsing experience.
-needs_joe: false
+updated_at: '2026-11-30T16:49:25Z'
+run_ref: RUN-20261130-about-light-edit
+bottom_line: About Joe uses the approved November 30 narrative and contextual ending links; physical iPhone Safari review remains outstanding.
+decision_default: Preserve the approved About copy and inspect it on the owner's iPhone after deployment.
+needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Added Services snapping and replaced the embedded catalogue with a link; rebuilt dedicated playbook browsing as books and pages.
-  movement_ref: implementation-notes/RUN-20261124-playbook-books.md
-  steering_attention: none
-  steering_prompt: none
-  steering_ref: implementation-notes/RUN-20261124-playbook-books.md
-  light: green
-  reason_code: services_and_playbook_browsing_updated
-  evidence_ref: implementation-notes/RUN-20261124-playbook-books.md
+  last_movement: Replaced the four About section bodies verbatim, removed named organizations from the page, and updated ending links.
+  movement_ref: implementation-notes/RUN-20261130-about-light-edit.md
+  steering_attention: physical_iphone_verification
+  steering_prompt: Inspect the deployed About page in Safari on a physical iPhone; automated phone-sized WebKit checks passed.
+  steering_ref: implementation-notes/RUN-20261130-about-light-edit.md
+  light: yellow
+  reason_code: about_copy_verified_physical_iphone_pending
+  evidence_ref: implementation-notes/RUN-20261130-about-light-edit.md
   summary: >-
-    Services now has discrete sections and a contextual playbook link. The
-    dedicated playbook has vertical books, horizontal pages and optional filters,
-    preserving all 80 public records and their relationships.
-  evaluated_at: '2026-11-24T20:06:05Z'
-  run_ref: RUN-20261124-playbook-books
+    About preserves its four sections, headings, photograph and shared shell.
+    Exact copy and ending links passed desktop Chrome and phone-sized WebKit
+    verification. Physical iPhone Safari was not available for independent verification.
+  evaluated_at: '2026-11-30T16:49:25Z'
+  run_ref: RUN-20261130-about-light-edit
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Replaced duplicated catalogue presentation with direct book browsing and selectable filters.
+  progress_delta: Applied Joe's approved About narrative and three ending destinations without layout or design changes.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review the live Services and Facilitation Playbook experience.
+  recommendation: Review the live About page on a physical iPhone in Safari.
   findings:
+  - All four About section bodies match the November 30 owner-approved copy verbatim; Gitcoin, Arbitrum and Plurality Labs are absent from the entire page source.
+  - About headings, portrait, layout, header, menu and footer remain unchanged; the ending links lead to Contact, Services and Thinking Museum.
+  - Desktop Chrome at 1440px and WebKit at 390px and 320px passed exact-text, portrait, link, overflow and runtime-error checks; this is not physical iPhone verification.
   - The embedded Services catalogue is superseded by a dedicated playbook link; all 29 sessions remain in the public playbook data.
   - Playbook browsing preserves 40 plays and 11 techniques alongside sessions, with optional combined filters and direct item links.
   - Joe confirmed the deployed Safari correction fixed the crash on his affected phone.
@@ -114,9 +117,9 @@ lanes:
   - Desktop, tablet, and 320-pixel mobile acceptance passed without horizontal overflow or console errors.
   - Thinking Museum, Method, and other legacy or standalone routes were not placed inside the commercial shell.
   options:
-  - {label: A, recommended: true, action: Preserve the approved collection flow and confirmed Safari correction.}
-  decision_default: Preserve the approved collection flow.
-  needs_joe: false
+  - {label: A, recommended: true, action: Inspect the deployed About page on a physical iPhone in Safari.}
+  decision_default: Preserve the approved About copy and complete the physical-device check.
+  needs_joe: true
 - lane_id: A
   work_status: thin
   last_movement: Repository guidance was refreshed without changing website truth.
