@@ -116,9 +116,9 @@ test("both QR handoffs use the approved overview destination", async () => {
 
 test("slideshow timing, book animation and reduced motion meet the kiosk contract", async () => {
   const [html, client, css] = await Promise.all([read("ride/index.html"), read("assets/ride.js"), read("assets/ride.css")]);
-  assert.match(client, /DEFAULT_SLIDE_DELAY = 9000/);
+  assert.match(client, /DEFAULT_SLIDE_DELAY = 15000/);
   assert.match(client, /data-slide-duration/);
-  assert.match(html, /data-slide="4" data-slide-duration="15000"/);
+  assert.doesNotMatch(html, /data-slide-duration=/);
   assert.match(client, /document\.hidden/);
   assert.match(client, /visibilitychange/);
   assert.match(client, /slide\.inert = !active/);

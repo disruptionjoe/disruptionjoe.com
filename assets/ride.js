@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DEFAULT_SLIDE_DELAY = 9000;
+  var DEFAULT_SLIDE_DELAY = 15000;
   var slides = Array.prototype.slice.call(document.querySelectorAll("[data-slide]"));
   if (!slides.length) return;
 

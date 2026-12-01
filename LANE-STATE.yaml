@@ -1,36 +1,39 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-12-01T19:39:50Z'
-run_ref: RUN-20261201-djc-ride-threshold-direct
-bottom_line: Slide 5 now uses the actual business-card threshold around Chicago, and slide 6 clearly frames the stepped rates as introductory pricing; the tablet composition needs Joe's in-car check.
-decision_default: Preserve the tablet-first refinement and let Joe confirm it on the mounted tablet.
+updated_at: '2026-12-01T19:50:16Z'
+run_ref: RUN-20261201-djc-ride-uniform-timing-direct
+bottom_line: All six rider-tablet screens now use one uniform 15-second dwell, producing a 90-second loop; the mounted-tablet visual check remains Joe's next step.
+decision_default: Preserve the uniform timing and let Joe confirm the complete loop on the mounted tablet.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Replaced slide 5's prior doorway with the business-card threshold around Chicago and clarified slide 6's introductory pricing.
-  movement_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
+  last_movement: Standardized all six rider-tablet screens at a 15-second dwell and verified the complete 90-second loop.
+  movement_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
   steering_attention: mounted_tablet_recheck
   steering_prompt: Review the revised /ride sequence on the mounted tablet and name any remaining visual adjustment.
-  steering_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
+  steering_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
   light: yellow
-  reason_code: ride_threshold_refinement_verified_tablet_recheck_pending
-  evidence_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
+  reason_code: ride_uniform_timing_verified_tablet_recheck_pending
+  evidence_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
   summary: >-
-    The tablet-first rider page now frames Chicago with the actual gold
-    business-card threshold and explains the stepped rates as introductory
-    pricing. Chrome passed both representative landscape tablet sizes; Joe's
-    final mounted-tablet recheck remains.
-  evaluated_at: '2026-12-01T19:39:50Z'
-  run_ref: RUN-20261201-djc-ride-threshold-direct
+    The tablet-first rider page now holds every screen for 15 seconds and loops
+    every 90 seconds. Controlled-clock Chrome acceptance passed all six timing
+    boundaries; Joe's final mounted-tablet recheck remains.
+  evaluated_at: '2026-12-01T19:50:16Z'
+  run_ref: RUN-20261201-djc-ride-uniform-timing-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Applied Joe's second physical-tablet review to slides 5 and 6 without changing the six-slide journey.
+  progress_delta: Replaced the mixed 9-second and 15-second schedule with one uniform 15-second timing path without changing the six-slide journey.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
   recommendation: Review the revised /ride sequence on the mounted tablet at the actual brightness and viewing distance.
   findings:
+  - Every rider-tablet screen now remains visible for exactly 15 seconds.
+  - The complete six-screen loop now takes 90 seconds.
+  - The Playbook's internal pages continue changing every 2.8 seconds during its 15-second dwell.
+  - Controlled-clock Chrome acceptance verified all six 15-second boundaries and the return from slide 6 to slide 1.
   - Chicago now uses the gold three-dimensional threshold from Joe's current business-card front, with the architectural skyline composited inside its opening.
   - The old nested black doorway and all business-card text are absent from the tablet asset.
   - The mounted tablet is the authoritative design target; the threshold is omitted from the narrow phone composition.
