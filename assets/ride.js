@@ -20,6 +20,7 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function renderBook(nextIndex) {
+    if (!bookPages.length) return;
     bookIndex = nextIndex % bookPages.length;
     bookPages.forEach(function (page, pageIndex) {
       var active = reducedMotion.matches ? pageIndex === 0 || pageIndex === bookPages.length - 1 : pageIndex === bookIndex;
@@ -36,20 +37,6 @@
       scheduleBook();
     }, BOOK_DELAY);
   }
-
-  // Keep the approved static fallback if data is unavailable.
-  fetch("/assets/facilitation-playbook-data.json").then(function (response) {
-    if (!response.ok) throw new Error("Playbook data unavailable");
-    return response.json();
-  }).then(function (data) {
-    if (!Array.isArray(data.sessions) || !Array.isArray(data.plays)) return;
-    document.querySelectorAll("[data-session-id]").forEach(function (label) {
-      var session = data.sessions.find(function (item) { return item.id === label.getAttribute("data-session-id"); });
-      if (session && typeof session.title === "string") label.textContent = session.title;
-    });
-    var counts = document.querySelector("[data-playbook-counts]");
-    if (counts) counts.textContent = data.sessions.length + " sessions · " + data.plays.length + " plays";
-  }).catch(function () { /* Data failure must not interrupt the ride. */ });
 
   function slideDelay() {
     var configured = Number(slides[index].getAttribute("data-slide-duration"));
@@ -138,6 +125,12 @@
   });
 
   document.addEventListener("visibilitychange", schedule);
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", function () {
+      renderBook(0);
+      schedule();
+    });
+  }
   hydratePlaybook();
   render(0);
   schedule();

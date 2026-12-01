@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="spotify-title">
+  <title id="spotify-title">Spotify</title>
+  <circle cx="160" cy="160" r="152" fill="#1ed760"/>
+  <path d="M79 119c51-16 116-12 161 12" fill="none" stroke="#050403" stroke-linecap="round" stroke-width="24"/>
+  <path d="M88 164c44-12 99-8 139 13" fill="none" stroke="#050403" stroke-linecap="round" stroke-width="19"/>
+  <path d="M97 205c35-9 79-5 112 12" fill="none" stroke="#050403" stroke-linecap="round" stroke-width="15"/>
+</svg>

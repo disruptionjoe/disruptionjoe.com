@@ -1,37 +1,46 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-11-30T19:26:36Z'
-run_ref: RUN-20261130-djc-services-rebuild-direct
-bottom_line: The rebuilt Services page now names Joe's four service formats, demonstrates a Momentum Session and shows workshop paths; physical-device reviews remain outstanding.
-decision_default: Preserve the approved Services rebuild and website updates, then complete the remaining physical-device reviews.
+updated_at: '2026-12-01T19:18:48Z'
+run_ref: RUN-20261201-djc-ride-visual-polish-direct
+bottom_line: Joe's mounted-tablet review is implemented across Welcome, Music, Playbook, Chicago and Start small; the revised live page needs his final in-car check.
+decision_default: Preserve the verified rider-page polish and let Joe confirm it on the mounted tablet.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Rebuilt /services around Momentum Sessions, Workshops, Offsites and AI activation with two accessible nine-card sliders.
-  movement_ref: implementation-notes/RUN-20261130-services-rebuild.md
-  steering_attention: physical_tablet_and_iphone_verification
-  steering_prompt: Review /services, Pricing and About in Safari on a physical iPhone, and review /ride on the mounted tablet.
-  steering_ref: implementation-notes/RUN-20261130-services-rebuild.md
+  last_movement: Polished five rider slides from Joe's physical-tablet review and repaired the hidden Playbook sequence.
+  movement_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
+  steering_attention: mounted_tablet_recheck
+  steering_prompt: Review the revised /ride sequence on the mounted tablet and name any remaining visual adjustment.
+  steering_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
   light: yellow
-  reason_code: services_rebuild_verified_physical_reviews_pending
-  evidence_ref: implementation-notes/RUN-20261130-services-rebuild.md
+  reason_code: ride_visual_polish_verified_tablet_recheck_pending
+  evidence_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
   summary: >-
-    The rebuilt Services page clearly names the four available service formats,
-    demonstrates Prioritize the Backlog move by move, offers nine workshop
-    paths, explains Offsites and AI activation, and closes on the free discovery
-    call. Desktop Chrome and iPhone-sized Safari WebKit pass; physical device
-    reviews remain.
-  evaluated_at: '2026-11-30T19:26:36Z'
-  run_ref: RUN-20261130-djc-services-rebuild-direct
+    The rider page now uses the requested left-text/right-visual compositions,
+    a visible and cycling Playbook book, the full Chicago doorway artwork and a
+    clear five-step pricing sequence. Chrome tablet and phone acceptance passes;
+    Joe's final mounted-tablet recheck remains.
+  evaluated_at: '2026-12-01T19:18:48Z'
+  run_ref: RUN-20261201-djc-ride-visual-polish-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Replaced a broad services narrative with an exact, navigable service catalogue and two verified swipeable examples.
+  progress_delta: Converted Joe's physical-tablet observations into five verified rider-slide corrections without changing the six-slide journey.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review /services, Pricing and About on a physical iPhone, then review /ride on the mounted tablet.
+  recommendation: Review the revised /ride sequence on the mounted tablet at the actual brightness and viewing distance.
   findings:
+  - Welcome now places its copy on the left and Joe's portrait on the right at tablet sizes.
+  - Music now uses a local Spotify mark on the right and contains no abstract sound-line drawing.
+  - A conflicting legacy rider-style block had hidden every Playbook page; it is removed and the cover is now the explicit initial state.
+  - The Playbook advances every 2.8 seconds during its 15-second dwell, while reduced motion shows the cover and final count page.
+  - Chicago now uses a two-thirds text and one-third full doorway-image composition rather than a cropped full-slide background.
+  - The physics topic now mentions Joe's public GitHub repositories.
+  - Start small now separates the free discovery call from a visibly labeled five-step Momentum Session pricing sequence.
+  - Slide 6 intentionally reuses slide 2's overview QR and says “Connect on LinkedIn, too.” below Contact Joe.
+  - Chrome passed all six slides at 1180x820, 1024x768 and 390x844 with no horizontal overflow, runtime errors or page errors.
+  - Both displayed QR cards decoded from tablet and phone screenshots to the same approved overview URL.
   - /services now appears in the approved order as opening, Momentum Sessions, Workshops, Offsites, AI activation and discovery-call closing.
   - The Momentum Sessions slider walks through all nine approved Prioritize the Backlog cards, including the page-only Heat Map label and decision-mode closing.
   - The Workshops slider presents all nine approved multi-session paths and outcomes in order.
