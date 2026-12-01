@@ -1,44 +1,50 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-12-01T19:18:48Z'
-run_ref: RUN-20261201-djc-ride-visual-polish-direct
-bottom_line: Joe's mounted-tablet review is implemented across Welcome, Music, Playbook, Chicago and Start small; the revised live page needs his final in-car check.
-decision_default: Preserve the verified rider-page polish and let Joe confirm it on the mounted tablet.
+updated_at: '2026-12-01T19:39:50Z'
+run_ref: RUN-20261201-djc-ride-threshold-direct
+bottom_line: Slide 5 now uses the actual business-card threshold around Chicago, and slide 6 clearly frames the stepped rates as introductory pricing; the tablet composition needs Joe's in-car check.
+decision_default: Preserve the tablet-first refinement and let Joe confirm it on the mounted tablet.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Polished five rider slides from Joe's physical-tablet review and repaired the hidden Playbook sequence.
-  movement_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
+  last_movement: Replaced slide 5's prior doorway with the business-card threshold around Chicago and clarified slide 6's introductory pricing.
+  movement_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
   steering_attention: mounted_tablet_recheck
   steering_prompt: Review the revised /ride sequence on the mounted tablet and name any remaining visual adjustment.
-  steering_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
+  steering_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
   light: yellow
-  reason_code: ride_visual_polish_verified_tablet_recheck_pending
-  evidence_ref: implementation-notes/RUN-20261201-ride-visual-polish.md
+  reason_code: ride_threshold_refinement_verified_tablet_recheck_pending
+  evidence_ref: implementation-notes/RUN-20261201-ride-threshold-polish.md
   summary: >-
-    The rider page now uses the requested left-text/right-visual compositions,
-    a visible and cycling Playbook book, the full Chicago doorway artwork and a
-    clear five-step pricing sequence. Chrome tablet and phone acceptance passes;
-    Joe's final mounted-tablet recheck remains.
-  evaluated_at: '2026-12-01T19:18:48Z'
-  run_ref: RUN-20261201-djc-ride-visual-polish-direct
+    The tablet-first rider page now frames Chicago with the actual gold
+    business-card threshold and explains the stepped rates as introductory
+    pricing. Chrome passed both representative landscape tablet sizes; Joe's
+    final mounted-tablet recheck remains.
+  evaluated_at: '2026-12-01T19:39:50Z'
+  run_ref: RUN-20261201-djc-ride-threshold-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Converted Joe's physical-tablet observations into five verified rider-slide corrections without changing the six-slide journey.
+  progress_delta: Applied Joe's second physical-tablet review to slides 5 and 6 without changing the six-slide journey.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
   recommendation: Review the revised /ride sequence on the mounted tablet at the actual brightness and viewing distance.
   findings:
+  - Chicago now uses the gold three-dimensional threshold from Joe's current business-card front, with the architectural skyline composited inside its opening.
+  - The old nested black doorway and all business-card text are absent from the tablet asset.
+  - The mounted tablet is the authoritative design target; the threshold is omitted from the narrow phone composition.
+  - Start small now labels the five-step ramp Introductory pricing and says “See the value before you pay the full rate.”
+  - The QR support line now says “Connect on LinkedIn too.” without a comma.
+  - Chrome passed all six slides at 1180x820 and 1024x768 with no horizontal or vertical overflow, runtime errors or page errors.
   - Welcome now places its copy on the left and Joe's portrait on the right at tablet sizes.
   - Music now uses a local Spotify mark on the right and contains no abstract sound-line drawing.
   - A conflicting legacy rider-style block had hidden every Playbook page; it is removed and the cover is now the explicit initial state.
   - The Playbook advances every 2.8 seconds during its 15-second dwell, while reduced motion shows the cover and final count page.
-  - Chicago now uses a two-thirds text and one-third full doorway-image composition rather than a cropped full-slide background.
+  - Chicago uses a two-thirds text and one-third business-card threshold composition rather than a cropped full-slide background.
   - The physics topic now mentions Joe's public GitHub repositories.
   - Start small now separates the free discovery call from a visibly labeled five-step Momentum Session pricing sequence.
-  - Slide 6 intentionally reuses slide 2's overview QR and says “Connect on LinkedIn, too.” below Contact Joe.
+  - Slide 6 intentionally reuses slide 2's overview QR and says “Connect on LinkedIn too.” below Contact Joe.
   - Chrome passed all six slides at 1180x820, 1024x768 and 390x844 with no horizontal overflow, runtime errors or page errors.
   - Both displayed QR cards decoded from tablet and phone screenshots to the same approved overview URL.
   - /services now appears in the approved order as opening, Momentum Sessions, Workshops, Offsites, AI activation and discovery-call closing.
@@ -57,10 +63,10 @@ lanes:
   - Open-room vertical movement now closes the dynamic display and lands at the adjacent floor's elevator.
   - Chrome acceptance covered all 31 rooms plus keyboard, wheel and touch navigation at desktop, phone and tablet sizes with no console errors.
   - /ride now alternates Welcome, Invitation, Music, Playbook, Chicago and Start small with the approved copy word for word.
-  - Welcome uses the existing optimized Joe headshot; Chicago uses the existing architectural skyline asset with a dark text overlay.
+  - Welcome uses the existing optimized Joe headshot; Chicago places the architectural skyline inside the gold business-card threshold.
   - Playbook names and the 29 session / 40 play counts resolve from the public Facilitation Playbook data; the 15-second slide dwell covers a complete 13.5-second page cycle.
   - Reduced motion shows the static cover and final count page with all page-turn animation disabled.
-  - Both QR codes decoded from tablet screenshots to their exact intended URLs, including slide_2, slide_6 and /ride/slide-6 attribution.
+  - Both QR codes decoded from tablet screenshots to the same approved overview URL with slide_2 attribution.
   - WebKit passed 1180x820, 1024x768, 1280x800, 820x1180, 768x1024 and 390x844 with no clipping, overflow, console errors or page errors.
   - /ride remains noindex, absent from the sitemap and normal navigation, and continues to load the shared GA4 implementation.
   - Pricing matches the November 30 approved copy, including prepaid scheduling priority; all five individual rates and both prepaid rates remain unchanged.

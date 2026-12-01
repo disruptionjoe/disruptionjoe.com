@@ -70,7 +70,7 @@ test("all approved rider-facing copy is present", async () => {
   ];
   required.forEach((copy) => assert.ok(text.includes(copy), `missing approved copy: ${copy}`));
   assert.match(await read("ride/index.html"), /assets\/joe-headshot\.jpg/);
-  assert.match(await read("ride/index.html"), /ai-enablement-architecture-chicago-4\.jpg/);
+  assert.match(await read("ride/index.html"), /assets\/ride\/business-card-threshold\.png/);
   assert.doesNotMatch(text, /Settle in|Help yourself|What I'm building|One-hour sessions\. Continue only when it is useful\./);
 });
 
@@ -109,7 +109,8 @@ test("both QR handoffs use the approved overview destination", async () => {
   assert.equal((html.match(/utm_campaign=ride_page/g) || []).length, 2);
   assert.doesNotMatch(html, /sourcePage=%2Fride%2Fslide-6/);
   assert.equal((html.match(/assets\/ride\/qr-overview\.svg/g) || []).length, 2);
-  assert.match(html, /Connect on LinkedIn, too\./);
+  assert.match(html, /Connect on LinkedIn too\./);
+  assert.doesNotMatch(html, /LinkedIn, too/);
   assert.doesNotMatch(html, /qr-work\.svg/);
 });
 
@@ -145,9 +146,11 @@ test("physical-tablet review corrections are represented in source", async () =>
   assert.match(html, /assets\/ride\/spotify-logo\.svg/);
   assert.doesNotMatch(html, /sound-lines/);
   assert.match(spotify, /#1ed760/);
-  assert.match(html, /class="chicago-layout"[\s\S]*class="chicago-doorway"[\s\S]*ai-enablement-architecture-chicago-4\.jpg/);
+  assert.match(html, /class="chicago-layout"[\s\S]*class="chicago-doorway"[\s\S]*business-card-threshold\.png/);
+  assert.doesNotMatch(html, /ai-enablement-architecture-chicago-4\.jpg/);
   assert.match(css, /\.chicago-layout \{ grid-template-columns: minmax\(0, 2fr\) minmax\(14rem, 1fr\)/);
-  assert.match(html, /Momentum Session pricing/);
+  assert.match(html, /Introductory pricing/);
+  assert.match(html, /See the value before you pay the full rate\./);
   for (const [label, price] of [["First", "$20"], ["Second", "$50"], ["Third", "$100"], ["Fourth", "$200"], ["Fifth onward", "$400"]]) {
     assert.ok(plainText(html).includes(`${label} ${price}`), `missing pricing step ${label} ${price}`);
   }
