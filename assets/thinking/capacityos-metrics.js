@@ -2,12 +2,12 @@
   "use strict";
 
   window.DJC_CAPACITYOS_METRICS = Object.freeze({
-  "asOf": "2026-10-23",
+  "asOf": "2026-10-24",
   "managedRepositories": 41,
-  "synchronizedRepositories": 35,
-  "trackedFiles": 51266,
-  "commitsLastSevenDays": 380,
-  "trackedAgentRuns": 7907,
+  "synchronizedRepositories": 36,
+  "trackedFiles": 51483,
+  "commitsLastSevenDays": 463,
+  "trackedAgentRuns": 7930,
   "thinkingWikiGraphLinks": 1752,
   "publishedResearchRecords": 8,
   "researchProjects": {
@@ -20,7 +20,7 @@
       "latestPublicUpdate": "2026-07-22"
     },
     "gu-formalization": {
-      "githubCommits": 3293,
+      "githubCommits": 3306,
       "latestPublicUpdate": "2026-10-23"
     },
     "dynamic-unity": {
@@ -50,43 +50,43 @@
   },
   "freshness": {
     "capacityos": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "time-as-finality": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "temporal-issuance": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "gu-formalization": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "dynamic-unity": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "possibility-to-capability": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "continuity-ledger": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "caret": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "purity-protocol": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     },
     "zenodo": {
-      "asOf": "2026-10-23",
+      "asOf": "2026-10-24",
       "status": "current"
     }
   }
