@@ -1,35 +1,42 @@
 schema_version: '2.0'
 owner_id: djc-website
 group: djc
-updated_at: '2026-12-01T19:50:16Z'
-run_ref: RUN-20261201-djc-ride-uniform-timing-direct
-bottom_line: All six rider-tablet screens now use one uniform 15-second dwell, producing a 90-second loop; the mounted-tablet visual check remains Joe's next step.
-decision_default: Preserve the uniform timing and let Joe confirm the complete loop on the mounted tablet.
+updated_at: '2026-12-07T12:00:00Z'
+run_ref: RUN-20261207-djc-ride-invitation-rewrite-direct
+bottom_line: Rider-tablet slide 2 now reads "Outside of Uber" with Joe's approved background, consulting focus and no-pitch invitation; the mounted-tablet visual check remains Joe's next step.
+decision_default: Keep the new slide 2 copy and let Joe confirm its readability on the mounted tablet.
 needs_joe: true
 lanes:
 - lane_id: '1'
   work_status: complete
-  last_movement: Standardized all six rider-tablet screens at a 15-second dwell and verified the complete 90-second loop.
-  movement_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
+  last_movement: Rewrote rider-tablet slide 2 with Joe's approved "Outside of Uber" copy and verified tablet readability.
+  movement_ref: implementation-notes/RUN-20261207-ride-invitation-rewrite.md
   steering_attention: mounted_tablet_recheck
-  steering_prompt: Review the revised /ride sequence on the mounted tablet and name any remaining visual adjustment.
-  steering_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
+  steering_prompt: Review the new slide 2 on the mounted tablet from the back seat and name any remaining adjustment.
+  steering_ref: implementation-notes/RUN-20261207-ride-invitation-rewrite.md
   light: yellow
-  reason_code: ride_uniform_timing_verified_tablet_recheck_pending
-  evidence_ref: implementation-notes/RUN-20261201-ride-uniform-timing.md
+  reason_code: ride_invitation_rewrite_verified_tablet_recheck_pending
+  evidence_ref: implementation-notes/RUN-20261207-ride-invitation-rewrite.md
   summary: >-
-    The tablet-first rider page now holds every screen for 15 seconds and loops
-    every 90 seconds. Controlled-clock Chrome acceptance passed all six timing
-    boundaries; Joe's final mounted-tablet recheck remains.
-  evaluated_at: '2026-12-01T19:50:16Z'
-  run_ref: RUN-20261201-djc-ride-uniform-timing-direct
+    Slide 2 of the rider page now opens with "Outside of Uber" and three short
+    paragraphs on Joe's background, consulting focus and a no-pitch invitation,
+    with the same QR card and 15-second dwell. Chrome passed six viewports with
+    no overflow; Joe's mounted-tablet recheck remains.
+  evaluated_at: '2026-12-07T12:00:00Z'
+  run_ref: RUN-20261207-djc-ride-invitation-rewrite-direct
   objective: Implement only Joe-ratified changes that evolve the public website toward current truth.
-  progress_delta: Replaced the mixed 9-second and 15-second schedule with one uniform 15-second timing path without changing the six-slide journey.
+  progress_delta: Replaced slide 2's playbook-led invitation with Joe's approved background-led copy without changing the QR card, timing or any other slide.
   scope_position: The homepage is the buyer-facing outcome museum; /thinking remains the intact exploratory museum for Joe's ideas, methods, and experiments.
   trend_24h: up
   confidence: high
-  recommendation: Review the revised /ride sequence on the mounted tablet at the actual brightness and viewing distance.
+  recommendation: Review slide 2 on the mounted tablet from the back seat at the actual brightness and viewing distance.
   findings:
+  - Slide 2 headline now reads "Outside of Uber" on one line at every tested tablet size.
+  - Slide 2 body now holds the three approved paragraphs word for word; the old headline, playbook lede and "I love hearing about" paragraph are gone.
+  - Slide 2 body text is larger (about 24px at 1180x820) and scoped to that slide only.
+  - The slide 2 QR card still says "See how it works" and links to disruptionjoe.com with the unchanged slide_2 UTMs.
+  - Chrome passed 1180x820, 1024x768, 1280x800, 820x1180, 768x1024 and 390x844 with no overflow or page errors.
+  - The /ride source test now allows "Uber" only in the approved slide 2 headline.
   - Every rider-tablet screen now remains visible for exactly 15 seconds.
   - The complete six-screen loop now takes 90 seconds.
   - The Playbook's internal pages continue changing every 2.8 seconds during its 15-second dwell.

@@ -180,7 +180,8 @@ h1 { font-size: clamp(3.2rem, 5.9vw, 6.7rem); }
 .comfort-list li::before { content: ""; position: absolute; top: 1.2rem; left: .2rem; width: .45rem; height: .45rem; background: var(--gold); transform: rotate(45deg); }
 
 .business-layout { grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 17rem); gap: clamp(2.8rem, 7vw, 7rem); }
-.invitation-copy h2 { max-width: 13ch; }
+.invitation-copy h2 { max-width: 16ch; }
+.invitation-copy .slide-body { max-width: 38ch; font-size: clamp(1.2rem, 2.05vw, 1.78rem); line-height: 1.38; }
 
 .qr-card {
   display: grid;
@@ -457,6 +458,7 @@ h1 { font-size: clamp(3.2rem, 5.9vw, 6.7rem); }
   .comfort-list li::before { top: .82rem; width: .36rem; height: .36rem; }
 
   .invitation-copy h2 { font-size: clamp(2.15rem, 10.5vw, 3rem); }
+  .invitation-copy .slide-body { font-size: 1.02rem; line-height: 1.42; }
   .qr-card { grid-template-columns: 1fr; justify-items: center; align-items: center; gap: .35rem; padding: .75rem; }
   .qr-card img { width: min(48vw, 180px); }
   .qr-card span,

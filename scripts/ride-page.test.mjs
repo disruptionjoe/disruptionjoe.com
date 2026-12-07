@@ -20,7 +20,10 @@ test("rider page is an unlisted six-slide alternating experience", async () => {
   for (let index = 1; index <= 6; index += 1) assert.match(html, new RegExp(`0${index} /`));
   assert.match(html, /meta name="robots" content="noindex, nofollow"/);
   assert.match(html, /\/analytics\.js\?v=20261124-conversion-v1/);
-  assert.doesNotMatch(html + css + client, /\bU[bB][eE][rR]\b/);
+  assert.equal((html.match(/\bU[bB][eE][rR]\b/g) || []).length, 1);
+  assert.match(html, /<h2 id="slide-2-title">Outside of Uber<\/h2>/);
+  assert.doesNotMatch(css + client, /\bU[bB][eE][rR]\b/);
+  assert.doesNotMatch(html, /help people solve business problems|incredibly productive|love hearing about people's business challenges/);
   assert.doesNotMatch(html, /site-nav|Primary navigation/);
   assert.doesNotMatch(sitemap, /\/ride\/?/);
   assert.doesNotMatch(html + css + client, /—/);
@@ -47,9 +50,10 @@ test("all approved rider-facing copy is present", async () => {
     "There's a seat heater back there too.",
     "The center armrest folds down.",
     "Prefer a certain route or temperature? Just let me know.",
-    "When I'm not driving, I help people solve business problems.",
-    "I've built a playbook that makes team conversations incredibly productive.",
-    "I love hearing about people's business challenges. If you have one on your mind, I'm happy to talk it through on this ride. No pressure, no commitment.",
+    "Outside of Uber",
+    "My background includes starting businesses, product and operations leadership at startups, and a lot of facilitation across industries.",
+    "I'm currently building my independent consulting business, focused on helping teams have more productive conversations.",
+    "I'd love to hear about the challenges your team or industry is facing. No pitch, just a good conversation during the ride.",
     "Your ride, your soundtrack.",
     "Join my Spotify Jam. Just open the Spotify app. An invite should pop up, and you can add songs to the queue even if you don't pay for Spotify yourself.",
     "No Spotify? No problem. Name an artist or song, and I'll start a station of music like it.",
