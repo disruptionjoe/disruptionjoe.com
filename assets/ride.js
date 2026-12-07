@@ -31,7 +31,7 @@
 
   function scheduleBook() {
     window.clearTimeout(bookTimer);
-    if (!bookPages.length || paused || document.hidden || reducedMotion.matches || slides[index].getAttribute("data-slide") !== "4") return;
+    if (!bookPages.length || paused || document.hidden || reducedMotion.matches || !slides[index].classList.contains("ride-slide-playbook")) return;
     bookTimer = window.setTimeout(function () {
       renderBook(bookIndex + 1);
       scheduleBook();

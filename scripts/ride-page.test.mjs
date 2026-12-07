@@ -6,7 +6,7 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 const plainText = (html) => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
-test("rider page is an unlisted six-slide alternating experience", async () => {
+test("rider page is an unlisted six-slide experience with rider slides first", async () => {
   const [html, css, client, sitemap] = await Promise.all([
     read("ride/index.html"),
     read("assets/ride.css"),
@@ -16,12 +16,13 @@ test("rider page is an unlisted six-slide alternating experience", async () => {
   assert.equal((html.match(/data-slide="[1-6]"/g) || []).length, 6);
   assert.equal((html.match(/ride-slide-comfort/g) || []).length, 3);
   assert.equal((html.match(/ride-slide-business/g) || []).length, 3);
-  assert.deepEqual(Array.from(html.matchAll(/<section class="[^"]*ride-slide-(comfort|business)[^"]*" data-slide="(\d)"/g), (match) => match[1]), ["comfort", "business", "comfort", "business", "comfort", "business"]);
+  assert.deepEqual(Array.from(html.matchAll(/<section class="[^"]*ride-slide-(comfort|business)[^"]*" data-slide="(\d)"/g), (match) => match[1]), ["comfort", "comfort", "comfort", "business", "business", "business"]);
   for (let index = 1; index <= 6; index += 1) assert.match(html, new RegExp(`0${index} /`));
+  assert.deepEqual(Array.from(html.matchAll(/class="slide-index" aria-hidden="true">0\d \/ ([^<]+)</g), (match) => match[1]), ["Welcome", "Music", "Chicago", "Invitation", "Playbook", "Start small"]);
   assert.match(html, /meta name="robots" content="noindex, nofollow"/);
   assert.match(html, /\/analytics\.js\?v=20261124-conversion-v1/);
   assert.equal((html.match(/\bU[bB][eE][rR]\b/g) || []).length, 1);
-  assert.match(html, /<h2 id="slide-2-title">Outside of Uber<\/h2>/);
+  assert.match(html, /<h2 id="slide-4-title">Outside of Uber<\/h2>/);
   assert.doesNotMatch(css + client, /\bU[bB][eE][rR]\b/);
   assert.doesNotMatch(html, /help people solve business problems|incredibly productive|love hearing about people's business challenges/);
   assert.doesNotMatch(html, /site-nav|Primary navigation/);
