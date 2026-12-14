@@ -136,7 +136,7 @@ test("privacy signals and diagnostic modes prevent all analytics loading", () =>
 test("every public HTML entry loads only the shared analytics implementation", async () => {
   const paths = [
     "index.html", "about/index.html", "ai-activation-playbook/index.html", "contact/index.html",
-    "enablement/experience/index.html", "enablement/index.html", "method/index.html", "playbook/index.html",
+    "enablement/experience/index.html", "enablement/index.html", "playbook/index.html",
     "pricing/index.html", "privacy/index.html", "ride/index.html", "services/index.html", "soundcheck/index.html",
     "thinking/experience/index.html", "thinking/game/index.html", "thinking/index.html"
   ];

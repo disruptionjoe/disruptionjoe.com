@@ -1,0 +1,8 @@
+# WI-308 X4: internal working files are not part of the public site.
+/implementation-notes/
+/runs/
+/AGENTS.md
+/BRAND-VOICE.md
+/THE-STUDIO.md
+/LANES.yaml
+/LANE-STATE.yaml

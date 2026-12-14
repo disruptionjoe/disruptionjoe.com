@@ -245,8 +245,8 @@ test("active commercial pages share the compact header and approved eight-destin
     assert.match(html, /<footer class="footer">[\s\S]*?<div class="footer-nav">[\s\S]*?Explore Challenges[\s\S]*?How I Can Help[\s\S]*?Pricing[\s\S]*?About Joe[\s\S]*?Thinking Museum[\s\S]*?Contact Joe[\s\S]*?Privacy/);
   });
 
-  const [homepage, homeCss, siteCss, siteScript, method, museumExperience] = await Promise.all([
-    read("index.html"), read("assets/home-experience.css"), read("assets/site.css"), read("assets/site.js"), read("method/index.html"), read("thinking/experience/index.html")
+  const [homepage, homeCss, siteCss, siteScript, museumExperience] = await Promise.all([
+    read("index.html"), read("assets/home-experience.css"), read("assets/site.css"), read("assets/site.js"), read("thinking/experience/index.html")
   ]);
   assert.match(homepage, /class="home-start-control" href="#threshold" data-home-link/);
   assert.equal((homepage.match(/class="experience-control contact-control"/g) || []).length, 2);
@@ -256,7 +256,6 @@ test("active commercial pages share the compact header and approved eight-destin
   assert.match(siteCss, /\.commercial-nav \.nav-menu\s*\{[^}]*position:\s*absolute[^}]*display:\s*none/);
   assert.match(siteCss, /\.commercial-nav\.is-open \.nav-menu\s*\{[^}]*display:\s*grid/);
   assert.match(siteScript, /nav\.classList\.contains\("commercial-nav"\)/);
-  assert.doesNotMatch(method, /class="site-nav commercial-nav"/);
   assert.doesNotMatch(museumExperience, /class="site-nav commercial-nav"/);
 });
 

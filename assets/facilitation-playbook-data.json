@@ -1,7 +1,7 @@
 {
   "meta": {
     "sourceRepository": "disruptionjoe/facilitator-playbook",
-    "sourceRevision": "35148fe498dcce634b1ff9572534e8e49db8fc47",
+    "sourceRevision": "c2e6e7a9a078088ea38d0f199c5115d62d0400a1",
     "generatedAt": "2026-11-20",
     "counts": {
       "sessions": 29,
@@ -1881,8 +1881,8 @@
       "id": "WS-025",
       "kind": "session",
       "title": "Blameless Retrospective",
-      "category": "make-the-move",
-      "categoryLabel": "Make the Move",
+      "category": "learn-and-absorb",
+      "categoryLabel": "Learn and Absorb",
       "situation": "A project, launch, or incident produced results the group needs to learn from.",
       "output": "A shared timeline that includes what people knew at the time; what helped, hurt, and surprised us; the contributing conditions behind it; lessons we'd pass on to another team; and 2–3 owned changes with a check date. Blameless about the past, accountable for the improvement.",
       "sequence": [

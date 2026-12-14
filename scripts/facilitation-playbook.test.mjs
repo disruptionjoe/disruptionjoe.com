@@ -4,14 +4,13 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
-const [dataText, html, script, css, routes, sitemap, method, thinkingGame] = await Promise.all([
+const [dataText, html, script, css, routes, sitemap, thinkingGame] = await Promise.all([
   read("assets/facilitation-playbook-data.json"),
   read("playbook/index.html"),
   read("assets/facilitation-playbook.js"),
   read("assets/facilitation-playbook.css"),
   read("vercel.json"),
   read("sitemap.xml"),
-  read("method/index.html"),
   read("assets/thinking-game.js"),
 ]);
 const data = JSON.parse(dataText);
@@ -24,7 +23,7 @@ function hash(value) {
 
 test("generated public data is pinned, complete, and bounded", () => {
   assert.equal(data.meta.sourceRepository, "disruptionjoe/facilitator-playbook");
-  assert.equal(data.meta.sourceRevision, "35148fe498dcce634b1ff9572534e8e49db8fc47");
+  assert.equal(data.meta.sourceRevision, "c2e6e7a9a078088ea38d0f199c5115d62d0400a1");
   assert.deepEqual(data.meta.counts, { sessions: 29, plays: 40, techniques: 11 });
   assert.equal(data.sessions.length, 29);
   assert.equal(data.plays.length, 40);
@@ -109,12 +108,14 @@ test("routes, links, sitemap, and menus distinguish both playbooks", async () =>
   assert.ok(config.rewrites.some((route) => route.source === "/playbook" && route.destination === "/playbook/index.html"));
   assert.ok(config.rewrites.some((route) => route.source === "/ai-activation-playbook" && route.destination === "/ai-activation-playbook/index.html"));
   assert.ok(config.redirects.some((route) => route.source === "/book" && route.destination === "/ai-activation-playbook" && route.permanent));
-  assert.match(method, /href="\/ai-activation-playbook"[^>]*>Open AI Activation Playbook/);
+  // WI-308: /method is retired and redirects to /services.
+  assert.ok(JSON.parse(routes).redirects.some((rule) => rule.source === "/method" && rule.destination === "/services" && rule.permanent));
+  assert.doesNotMatch(sitemap, /disruptionjoe\.com\/method/);
   assert.match(thinkingGame, /link: "\/ai-activation-playbook\/"/);
   assert.match(sitemap, /https:\/\/disruptionjoe\.com\/playbook/);
   assert.match(sitemap, /https:\/\/disruptionjoe\.com\/ai-activation-playbook/);
 
-  const menuPaths = ["index.html", "services/index.html", "pricing/index.html", "about/index.html", "contact/index.html", "privacy/index.html", "method/index.html", "thinking/experience/index.html", "playbook/index.html"];
+  const menuPaths = ["index.html", "services/index.html", "pricing/index.html", "about/index.html", "contact/index.html", "privacy/index.html", "thinking/experience/index.html", "playbook/index.html"];
   const pages = await Promise.all(menuPaths.map(read));
   pages.forEach((page, index) => {
     assert.match(page, /Facilitation Playbook/, `${menuPaths[index]} lacks Facilitation Playbook`);
