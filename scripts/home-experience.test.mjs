@@ -18,7 +18,7 @@ test("homepage exposes the approved experience and independent floors", async ()
   for (const label of ["Momentum Sessions", "One Hour.", "Real Progress.", "Better Momentum", "Better Decisions", "Better Understanding", "Better Possibilities", "Better AI Results"]) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(html, /href="\/thinking\/"/);
+  assert.match(html, /href="\/thinking"/);
   assert.match(html, /data-collection-dialog/);
   assert.match(html, /data-exhibit-dialog/);
 });
@@ -31,7 +31,7 @@ test("pricing page presents individual rates and flexible prepaid hours", async 
   assert.match(pricing, /I want to prove my regular rate is worth it\./);
   assert.match(pricing, /Contact Joe/);
   assert.doesNotMatch(pricing, /checkout|automatic renewal|expiration|refund|guaranteed outcome/i);
-  assert.match(services, /class="help-pricing-link" href="\/pricing\/">See pricing/);
+  assert.match(services, /class="help-pricing-link" href="\/pricing">See pricing/);
   assert.match(config, /"source": "\/pricing", "destination": "\/pricing\/index\.html"/);
 });
 
@@ -104,7 +104,7 @@ test("threshold and orientation preserve the approved six-screen narrative", asy
   assert.match(threshold, /<button class="threshold-scroll-cue continuation-button"[^>]*data-intro-next/);
   assert.match(threshold, /One Hour\.<span>Real Progress\.<\/span>/);
   assert.match(css, /@media \(max-width: 620px\)[\s\S]*?\.threshold-sign strong\s*\{[^}]*padding-bottom:\s*\.22em;[^}]*line-height:\s*1;[^}]*filter:\s*none !important/);
-  assert.match(html, /href="\/pricing\/">See pricing and prepaid options/);
+  assert.match(html, /href="\/pricing">See pricing and prepaid options/);
   assert.equal((orientation.match(/class="orientation-scroll-cue continuation-button"/g) || []).length, 3);
   for (const step of ["1", "2", "3"]) {
     assert.match(orientation, new RegExp(`data-intro-step="${step}"[\\s\\S]*?class="orientation-scroll-cue continuation-button"[\\s\\S]*?Keep scrolling[\\s\\S]*?↓`));
@@ -122,7 +122,7 @@ test("threshold and orientation preserve the approved six-screen narrative", asy
   assert.match(script, /introNextButtons\.forEach/);
   assert.match(script, /button\.addEventListener\("click", function \(\) \{ moveIntro\(1\); \}\)/);
   const invitation = html.match(/<section class="intro-step orientation-chapter orientation-invitation"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.match(invitation, /href="\/contact\/\?sourcePage=%2F&amp;intent=30-Minute%20Discovery%20Call">Schedule a Discovery Call/);
+  assert.match(invitation, /href="\/contact\?sourcePage=%2F&amp;intent=30-Minute%20Discovery%20Call">Schedule a Discovery Call/);
   assert.match(invitation, /href="\/lobby">Explore Common Challenges/);
   assert.ok(invitation.indexOf("Schedule a Discovery Call") < invitation.indexOf("Explore Common Challenges"));
 });
@@ -206,8 +206,8 @@ test("navigation is immersive before Floor Zero and contextual afterward", async
   const menuNav = html.match(/<nav aria-label="Primary destinations">[\s\S]*?<\/nav>/)?.[0] ?? "";
   assert.ok(menuNav, "primary destination list is present");
   assert.equal((menuNav.match(/<a /g) || []).length, 7);
-  assert.match(html, /href="\/services\/"/);
-  assert.match(html, /href="\/about\/"/);
+  assert.match(html, /href="\/services"/);
+  assert.match(html, /href="\/about"/);
   assert.match(script, /experienceControls\.hidden = name === "intro"/);
   assert.match(script, /element\.hidden = count === 0/);
   assert.match(script, /collectionOpenButtons\.forEach/);
@@ -273,8 +273,8 @@ test("About Joe lives on its dedicated page and former homepage deep links redir
   const [html, script] = await Promise.all([read("index.html"), read("assets/home-experience.js")]);
   assert.doesNotMatch(html, /id="about-joe"|id="meet-joe"|class="meet-view"/);
   assert.match(script, /parts\[0\] === "about-joe" \|\| parts\[0\] === "meet-joe"/);
-  assert.match(script, /window\.location\.replace\("\/about\/"\)/);
-  assert.match(html, /href="\/about\/">Learn more about Joe<\/a>/);
+  assert.match(script, /window\.location\.replace\("\/about"\)/);
+  assert.match(html, /href="\/about">Learn more about Joe<\/a>/);
 });
 
 test("Challenge Investigation starts at one merged Floor 00 lobby", async () => {

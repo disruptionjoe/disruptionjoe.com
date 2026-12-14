@@ -322,7 +322,7 @@
       '<details class="card-details"' + (state.card === item.id ? " open" : "") + '><summary>Open the session</summary><div class="card-detail-body">' +
       '<div><p class="card-line"><strong>Default play sequence</strong></p>' + sequence(item.sequence) + '</div>' +
       relations(item, item.follows, item.leadsTo, item.pairsWith) +
-      '<a class="session-cta" href="/contact/?sourcePage=%2Fplaybook%2F&amp;intent=30-Minute%20Discovery%20Call&amp;session=' + encodeURIComponent(item.title) + '">Book a discovery call</a>' +
+      '<a class="session-cta" href="/contact?sourcePage=%2Fplaybook%2F&amp;intent=30-Minute%20Discovery%20Call&amp;session=' + encodeURIComponent(item.title) + '">Book a discovery call</a>' +
       '</div></details></article>';
   }
 
@@ -394,11 +394,11 @@
   function cardUrl(id) {
     var item = lookup.get(id);
     var kind = item ? item.kind : "all";
-    return "/playbook/?kind=" + encodeURIComponent(kind) + "&card=" + encodeURIComponent(id) + "#" + encodeURIComponent(id);
+    return "/playbook?kind=" + encodeURIComponent(kind) + "&card=" + encodeURIComponent(id) + "#" + encodeURIComponent(id);
   }
 
   function relatedUrl(id) {
-    return "/playbook/?related=" + encodeURIComponent(id);
+    return "/playbook?related=" + encodeURIComponent(id);
   }
 
   function escapeHtml(value) {

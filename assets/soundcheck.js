@@ -437,8 +437,8 @@
       list.appendChild(frontierItem);
     }
     var contact = root.querySelector("[data-result-link]");
-    contact.href = "/contact/?intent=" + encodeURIComponent(route.title)
-      + "&sourcePage=" + encodeURIComponent("/soundcheck/")
+    contact.href = "/contact?intent=" + encodeURIComponent(route.title)
+      + "&sourcePage=" + encodeURIComponent("/soundcheck")
       + "&serviceFocus=" + encodeURIComponent(route.title);
     result.classList.add("is-open");
     result.setAttribute("aria-hidden", "false");

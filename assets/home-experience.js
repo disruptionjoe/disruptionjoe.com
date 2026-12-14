@@ -606,7 +606,7 @@
       var item = findExhibit(id);
       if (item) params.append("challenge", item.exhibit.title);
     });
-    return "/contact/?" + params.toString();
+    return "/contact?" + params.toString();
   }
 
   function renderDialog(floorId, exhibitId) {
@@ -738,7 +738,7 @@
       window.setTimeout(function () { openExhibit(parts[1], parts[2]); }, reducedMotion ? 0 : 220);
     } else if (parts[0] === "basement") scrollExploreTo("basement", null, focus);
     else if (parts[0] === "about-joe" || parts[0] === "meet-joe") {
-      window.location.replace("/about/");
+      window.location.replace("/about");
       return;
     } else if (parts[0] === "collection") {
       if (state.view === "intro") scrollExploreTo("lobby", null, false);

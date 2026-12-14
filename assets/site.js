@@ -1096,7 +1096,7 @@
       && allowed.indexOf(content) >= 0;
     if (!isRideSource) return;
     try {
-      window.sessionStorage.setItem("djc-ride-attribution-v1", "/ride/" + content.replace("_", "-"));
+      window.sessionStorage.setItem("djc-ride-attribution-v1", "/ride" + content.replace("_", "-"));
     } catch (error) { /* Session storage is optional. */ }
   }
 

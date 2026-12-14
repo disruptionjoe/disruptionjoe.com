@@ -65,7 +65,7 @@ test("Momentum Sessions has the exact nine-card Prioritize the Backlog walkthrou
     position = next;
   }
   assert.match(markup, /28 minutes of plays\. The conventional way takes over 2 hours\./);
-  assert.match(markup, /href="\/playbook\/">Browse the playbook →<\/a>/);
+  assert.match(markup, /href="\/playbook">Browse the playbook →<\/a>/);
   assert.doesNotMatch(markup, />Dot Vote</);
 });
 
@@ -107,8 +107,8 @@ test("AI activation and closing use the approved calls to action", () => {
   ]) assert.equal(ai.match(new RegExp(title.replace(/[?]/g, "\\?"), "g"))?.length, 1);
 
   assert.match(html, /That's what the free 30-minute discovery call is for\./);
-  assert.match(html, /<a class="btn primary" href="\/contact\/">Contact Joe<\/a>/);
-  assert.match(html, /<a class="help-pricing-link" href="\/pricing\/">See pricing<\/a>/);
+  assert.match(html, /<a class="btn primary" href="\/contact">Contact Joe<\/a>/);
+  assert.match(html, /<a class="help-pricing-link" href="\/pricing">See pricing<\/a>/);
 });
 
 test("commercial shell remains and public copy contains no em dash", () => {
