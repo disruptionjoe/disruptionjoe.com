@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const origin = "https://disruptionjoe.com";
+const origin = "https://www.disruptionjoe.com";
 const skip = new Set(["implementation-notes", "runs", "node_modules", "scripts", "assets", "api", ".git", ".claude", ".playwright-mcp"]);
 const read = (file) => readFile(path.join(root, file), "utf8");
 
@@ -61,7 +61,7 @@ test("every indexable page is in the sitemap", async () => {
 });
 
 test("llms.txt links only listed pages or home-page floors", () => {
-  const links = [...llms.matchAll(/\]\((https:\/\/disruptionjoe\.com[^)]*)\)/g)].map((match) => match[1]);
+  const links = [...llms.matchAll(/\]\((https:\/\/www\.disruptionjoe\.com[^)]*)\)/g)].map((match) => match[1]);
   assert.ok(links.length > 0);
   for (const link of links) {
     if (link.includes("#")) assert.ok(link.startsWith(`${origin}/#`), `${link} is a fragment outside the home page`);

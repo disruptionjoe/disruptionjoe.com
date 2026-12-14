@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://disruptionjoe.com/sitemap.xml
+Sitemap: https://www.disruptionjoe.com/sitemap.xml

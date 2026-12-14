@@ -96,7 +96,7 @@ test("AI Activation Playbook content is intact at its new route", async () => {
     read("assets/playbook-experience.js"),
   ]);
   const aiHtmlWithoutSharedAnalytics = aiHtml.replace('  <script defer src="/analytics.js?v=20261124-conversion-v1"></script>\n', "");
-  assert.equal(hash(aiHtmlWithoutSharedAnalytics), "ea4ac4dd096839a76dedc6cf029248ebdae2d1a6f6818c00dd947d22e49c057b");
+  assert.equal(hash(aiHtmlWithoutSharedAnalytics), "aebe26ba54760b421ba1a409dd6ca02c1612e5de007d9810b32793b13b8f2f4a");
   assert.equal(hash(aiCss), "e88476924e32724a855c6b58ad40a27e23b8d6d94121be4b9bab50ad032a2e2e");
   assert.equal(hash(aiScript), "df58add79ce8863d2db1690afc0b3603466030ec723cfa98ea01395b9380bfb3");
   assert.match(aiHtml, /AI Activation Playbook/);
@@ -112,8 +112,8 @@ test("routes, links, sitemap, and menus distinguish both playbooks", async () =>
   assert.ok(JSON.parse(routes).redirects.some((rule) => rule.source === "/method" && rule.destination === "/services" && rule.permanent));
   assert.doesNotMatch(sitemap, /disruptionjoe\.com\/method/);
   assert.match(thinkingGame, /link: "\/ai-activation-playbook\/"/);
-  assert.match(sitemap, /https:\/\/disruptionjoe\.com\/playbook/);
-  assert.match(sitemap, /https:\/\/disruptionjoe\.com\/ai-activation-playbook/);
+  assert.match(sitemap, /https:\/\/www\.disruptionjoe\.com\/playbook/);
+  assert.match(sitemap, /https:\/\/www\.disruptionjoe\.com\/ai-activation-playbook/);
 
   const menuPaths = ["index.html", "services/index.html", "pricing/index.html", "about/index.html", "contact/index.html", "privacy/index.html", "thinking/experience/index.html", "playbook/index.html"];
   const pages = await Promise.all(menuPaths.map(read));

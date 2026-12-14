@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../", import.meta.url);
-const destination = "https://disruptionjoe.com/contact/?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
+const destination = "https://www.disruptionjoe.com/contact?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
 
 test("business card paths use exact changeable 302 redirects", async () => {
   const config = JSON.parse(await readFile(new URL("vercel.json", root), "utf8"));

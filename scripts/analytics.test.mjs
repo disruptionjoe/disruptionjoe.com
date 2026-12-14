@@ -74,7 +74,7 @@ test("shared analytics manually sends one sanitized initial page view", () => {
 });
 
 test("business card visits retain GA4 campaign attribution without form details", () => {
-  const destination = "https://disruptionjoe.com/contact/?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
+  const destination = "https://www.disruptionjoe.com/contact?sourcePage=%2Fcard&intent=30-Minute%20Discovery%20Call&utm_source=business_card&utm_medium=qr&utm_campaign=cards";
   const { window } = runAnalytics(destination);
   const pageView = calls(window).find((entry) => entry[0] === "event" && entry[1] === "page_view");
   const location = new URL(pageView[2].page_location);
