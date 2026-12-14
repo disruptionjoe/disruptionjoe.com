@@ -15,7 +15,7 @@ const parseFloors = (script) => {
 
 test("homepage exposes the approved experience and independent floors", async () => {
   const html = await read("index.html");
-  for (const label of ["Thinking Better Together", "One Hour.", "Real Progress.", "Better Momentum", "Better Decisions", "Better Understanding", "Better Possibilities", "Better AI Results"]) {
+  for (const label of ["Momentum Sessions", "One Hour.", "Real Progress.", "Better Momentum", "Better Decisions", "Better Understanding", "Better Possibilities", "Better AI Results"]) {
     assert.match(html, new RegExp(label));
   }
   assert.match(html, /href="\/thinking\/"/);
@@ -25,21 +25,21 @@ test("homepage exposes the approved experience and independent floors", async ()
 
 test("pricing page presents individual rates and flexible prepaid hours", async () => {
   const [pricing, services, config] = await Promise.all([read("pricing/index.html"), read("services/index.html"), read("vercel.json")]);
-  for (const copy of ["free 30-minute discovery call", "$20", "$50", "$100", "$200", "$400", "Regular hourly rate", "10 hours", "$3,000", "$300 per hour", "40 hours", "$10,000", "$250 per hour", "Travel expenses are separate."]) {
+  for (const copy of ["free 30-minute discovery call", "$20", "$50", "$100", "$200", "$400", "Regular rate", "10 hours", "$3,000", "$300", "40 hours", "$10,000", "$250"]) {
     assert.match(pricing, new RegExp(copy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
-  assert.match(pricing, /I want to earn the next hour\./);
+  assert.match(pricing, /I want to prove my regular rate is worth it\./);
   assert.match(pricing, /Contact Joe/);
   assert.doesNotMatch(pricing, /checkout|automatic renewal|expiration|refund|guaranteed outcome/i);
-  assert.match(services, /href="\/pricing\/">See pricing and prepaid options\.<\/a>/);
+  assert.match(services, /class="help-pricing-link" href="\/pricing\/">See pricing/);
   assert.match(config, /"source": "\/pricing", "destination": "\/pricing\/index\.html"/);
 });
 
 test("threshold and orientation preserve the approved six-screen narrative", async () => {
   const [html, script, css] = await Promise.all([read("index.html"), read("assets/home-experience.js"), read("assets/home-experience.css")]);
   const approvedCopy = [
-    "Disruption Joe's Momentum Sessions",
-    "Thinking Better Together",
+    "Disruption Joe",
+    "Momentum Sessions",
     "One Hour.",
     "Real Progress.",
     "Your team is capable of more.",
@@ -55,7 +55,7 @@ test("threshold and orientation preserve the approved six-screen narrative", asy
     "$20",
     "Fifth and beyond",
     "$400",
-    "I want to earn the next hour.",
+    "I earn every next hour.",
     "A better way to work together.",
     "I've designed every part of working with me to feel different, from exploring this website, to how booking works, to how the session itself runs and feels.",
     "Swipe through to see a few of the ways it will feel different.",
@@ -265,7 +265,7 @@ test("About Joe preserves its story and adds authentic repository photography an
   for (const heading of ["About Joe", "The experience that changed how I think.", "Different problems. The same underlying process.", "Building a life around what I love."]) {
     assert.match(about, new RegExp(heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
-  assert.match(about, /aria-label="Continue exploring"[\s\S]*?See how I can help[\s\S]*?Visit the Thinking Museum/);
+  assert.match(about, /aria-label="Next steps"[\s\S]*?See how I can help[\s\S]*?Visit the Thinking Museum/);
   assert.doesNotMatch(about, /<img[^>]+(?:stock|generated|placeholder)/i);
 });
 

@@ -65,7 +65,7 @@ test("all approved rider-facing copy is present", async () => {
     "Civic tech. Especially using AI and blockchains to build better governance.",
     "Chicago. Questions about the neighborhood we're in, the city's history, or need a good recommendation? Just ask.",
     "Low risk. Easy to start.",
-    "Most consultants ask for a big commitment before you've seen them work. I think that's backwards. I want to earn the next hour.",
+    "Most consultants ask for a big commitment before you've seen them work. I think that's backwards. I earn every next hour.",
     "Free 30-minute discovery call"
   ];
   required.forEach((copy) => assert.ok(text.includes(copy), `missing approved copy: ${copy}`));
